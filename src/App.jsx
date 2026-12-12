@@ -9,15 +9,20 @@ import { Footer } from "./components/Footer.jsx";
 import { CursorTrail } from "./components/CursorTrail.jsx";
 import { AsciiImage } from "./components/AsciiImage.jsx";
 import { AsciiText } from "./components/AsciiText.jsx";
+import { TerminalLoader } from "./components/TerminalLoader.jsx";
 
 function App() {
   const [activeTab, setActiveTab] = useState("projects");
+  const [isLoading, setIsLoading] = useState(true);
 
   return (
     <div
       id="Home"
       className="relative min-h-screen overflow-x-hidden bg-[#050505] font-mono text-gray-200 selection:bg-white selection:text-black"
     >
+      {/* TERMINAL BOOT & FOLDER OPENING LOADER */}
+      {isLoading && <TerminalLoader onComplete={() => setIsLoading(false)} />}
+        
       {/* DARK BACKGROUND + VERTICAL CASTING LIGHT BEAM + ASCII DOT MATRIX */}
       <div className="pointer-events-none fixed inset-0 z-0">
         <div
