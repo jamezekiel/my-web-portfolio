@@ -68,18 +68,6 @@ function App() {
             +---[ ROOT@JUMAWAN:~# ./INIT_PORTFOLIO.SH ]---+
           </div>
 
-          {/* ASCII BLOCK BANNER + SCRAMBLE NAME */}
-          <pre
-            aria-hidden="true"
-            className="mb-3 hidden overflow-x-auto font-mono text-[8px] leading-2.25 text-gray-400 select-none sm:block md:text-[10px] md:leading-2.75"
-          >
-{`     _   _    __  __ _____ ____    _____ __________ _  _______ _____ _     
-    | | / \\  |  \\/  | ____/ ___|  | ____|__  / ____| |/ /_ _| ____| |    
- _  | |/ _ \\ | |\\/| |  _| \\___ \\  |  _|   / /|  _| | ' / | ||  _| | |    
-| |_| / ___ \\| |  | | |___ ___) | | |___ / /_| |___| . \\ | || |___| |___ 
- \\___/_/   \\_\\_|  |_|_____|____/  |_____/____|_____|_|\\_\\___|_____|_____|`}
-          </pre>
-
           <h1 className="mt-1 font-mono text-2xl font-extrabold tracking-tight text-gray-100 sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl">
             <span className="text-gray-500">&gt; </span>
             <AsciiText text="HELLO, WORLD! I'M JAMES EZEKIEL JUMAWAN" />
