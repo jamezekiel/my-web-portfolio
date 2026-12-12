@@ -47,6 +47,58 @@ const TECH_ITEMS = [
     ),
   },
   {
+    name: "NPM",
+    category: "Package Manager",
+    glow: "hover:border-red-500/60 hover:shadow-[0_0_25px_rgba(239,68,68,0.15)]",
+    svg: (
+      <svg viewBox="0 0 24 24" className="size-10 shrink-0" fill="none">
+        <rect x="2" y="6" width="20" height="12" rx="2" fill="#CB3837" />
+        <path
+          d="M5 9v6h2.5v-4.5H9V15h1.5V9H5Zm7 0v7.5h2.5V15H17V9h-5Zm2.5 1.5h1v3h-1v-3ZM18 9v6h1.5v-4.5h.5V15H21V9h-3Z"
+          fill="#FFFFFF"
+        />
+      </svg>
+    ),
+  },
+  {
+    name: "VITE",
+    category: "Frontend Build Tool",
+    glow: "hover:border-purple-400/60 hover:shadow-[0_0_25px_rgba(192,132,252,0.18)]",
+    svg: (
+      <svg viewBox="0 0 24 24" className="size-10 shrink-0" fill="none">
+        <defs>
+          <linearGradient id="viteShield" x1="2" y1="2" x2="20" y2="22" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#41D1FF" />
+            <stop offset="100%" stopColor="#BD34FE" />
+          </linearGradient>
+          <linearGradient id="viteBolt" x1="10" y1="2" x2="15" y2="20" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#FFEA83" />
+            <stop offset="100%" stopColor="#FFA800" />
+          </linearGradient>
+        </defs>
+        <path d="M21.5 4.8 12.4 21c-.2.3-.6.3-.8 0L2.5 4.8c-.2-.4.1-.8.5-.7l9 1.6c.1 0 .2 0 .3 0l8.7-1.6c.4-.1.7.3.5.7Z" fill="url(#viteShield)" />
+        <path d="M16.2 2.5 9.8 3.8c-.2 0-.3.2-.3.4l-.4 6.6c0 .3.2.5.5.4l1.8-.4c.3-.1.6.2.5.5l-.5 2.7c-.1.3.2.6.5.5l1.1-.3c.3-.1.6.2.5.5l-.9 4.2c-.1.4.4.6.6.3l6.2-12.3c.2-.3-.1-.7-.4-.6l-1.9.4c-.3.1-.6-.2-.5-.5l1.2-4.2c.1-.3-.2-.6-.6-.5Z" fill="url(#viteBolt)" />
+      </svg>
+    ),
+  },
+  {
+    name: "PYTHON",
+    category: "Language",
+    glow: "hover:border-blue-400/60 hover:shadow-[0_0_25px_rgba(96,165,250,0.18)]",
+    svg: (
+      <svg viewBox="0 0 24 24" className="size-10 shrink-0" fill="none">
+        <path
+          d="M11.9 2C8.2 2 8.5 3.6 8.5 3.6v1.7h3.5v.5H7.1S4.7 5.5 4.7 9.2s2.1 3.6 2.1 3.6h1.2v-1.7s-.1-2.1 2.1-2.1h3.5s2 0 2-1.9V4.2S15.9 2 11.9 2Zm-1.9 1.3c.4 0 .7.3.7.7s-.3.7-.7.7-.7-.3-.7-.7.3-.7.7-.7Z"
+          fill="#3776AB"
+        />
+        <path
+          d="M12.1 22c3.7 0 3.4-1.6 3.4-1.6v-1.7H12v-.5h4.9s2.4.3 2.4-3.4-2.1-3.6-2.1-3.6H16v1.7s.1 2.1-2.1 2.1h-3.5s-2 0-2 1.9v2.9S8.1 22 12.1 22Zm1.9-1.3c-.4 0-.7-.3-.7-.7s.3-.7.7-.7.7.3.7.7-.3.7-.7.7Z"
+          fill="#FFD43B"
+        />
+      </svg>
+    ),
+  },
+  {
     name: "FIREBASE",
     category: "Backend & Database",
     glow: "hover:border-amber-500/60 hover:shadow-[0_0_25px_rgba(245,158,11,0.15)]",
@@ -123,16 +175,16 @@ export function TechStack() {
       {TECH_ITEMS.map((tech) => (
         <div
           key={tech.name}
-          className={`flex items-center gap-4 rounded-2xl border-2 border-gray-800 bg-gray-900/40 p-5 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 ${tech.glow}`}
+          className={`flex items-center gap-4 rounded-2xl border border-gray-800 bg-gray-900/40 p-5 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 ${tech.glow}`}
         >
           <div className="flex size-14 shrink-0 items-center justify-center rounded-xl border border-gray-800 bg-black/60">
             {tech.svg}
           </div>
           <div>
-            <h3 className="text-lg font-bold tracking-wider text-white">
+            <h3 className="font-mono text-lg font-bold tracking-wider text-white">
               {tech.name}
             </h3>
-            <p className="text-xs text-gray-400">{tech.category}</p>
+            <p className="font-mono text-xs text-gray-400">// {tech.category}</p>
           </div>
         </div>
       ))}
