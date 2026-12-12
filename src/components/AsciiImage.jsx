@@ -28,42 +28,31 @@ export function AsciiImage({ src, alt, className = "" }) {
       canvas.height = height;
 
       const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, width, height);
+
       const fontSize = 8;
       const lineHeight = 8;
       ctx.font = `bold ${fontSize}px monospace`;
       const charWidth = ctx.measureText("M").width || fontSize * 0.6;
 
-      // Match grid dimensions to true pixel aspect ratio (prevents vertical stretching)
       const cols = Math.max(1, Math.floor(width / charWidth));
       const rows = Math.max(1, Math.floor(height / lineHeight));
 
+      // Draw the image onto an offscreen canvas with the EXACT same aspect-fit/cover math as CSS object-cover
       const offscreen = document.createElement("canvas");
       offscreen.width = cols;
       offscreen.height = rows;
       const offCtx = offscreen.getContext("2d");
 
-      // Center-crop source image using true physical dimensions (width & height)
-      const imgAspect = img.naturalWidth / img.naturalHeight;
-      const boxAspect = width / height;
-
-      let drawW = cols;
-      let drawH = rows;
-      let offsetX = 0;
-      let offsetY = 0;
-
-      if (imgAspect > boxAspect) {
-        drawW = rows * (imgAspect / boxAspect);
-        offsetX = (cols - drawW) / 2;
-      } else {
-        drawH = cols * (boxAspect / imgAspect);
-        offsetY = (rows - drawH) / 2;
-      }
+      const scale = Math.max(cols / img.naturalWidth, rows / img.naturalHeight);
+      const drawW = img.naturalWidth * scale;
+      const drawH = img.naturalHeight * scale;
+      const offsetX = (cols - drawW) / 2;
+      const offsetY = (rows - drawH) / 2;
 
       offCtx.drawImage(img, offsetX, offsetY, drawW, drawH);
       const pixels = offCtx.getImageData(0, 0, cols, rows).data;
 
-      ctx.fillStyle = "#050505";
-      ctx.fillRect(0, 0, width, height);
       ctx.font = `bold ${fontSize}px monospace`;
       ctx.textBaseline = "top";
 
@@ -110,12 +99,12 @@ export function AsciiImage({ src, alt, className = "" }) {
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onMouseMove={handleMouseMove}
-      className={`group relative aspect-square overflow-hidden rounded-2xl border border-gray-800 bg-[#050505] shadow-[0_0_40px_rgba(255,255,255,0.05)] select-none ${className}`}
+      className={`group relative aspect-square overflow-hidden select-none ${className}`}
     >
-      {/* Default ASCII Layer */}
+      {/* Default ASCII Canvas Layer */}
       <canvas ref={canvasRef} className="block h-full w-full" />
 
-      {/* Circular Magnifying Glass Reveal Layer */}
+      {/* Circular Magnifying Glass Reveal Layer (Aligned 1:1 with Canvas) */}
       <div
         className="pointer-events-none absolute inset-0 transition-opacity duration-200"
         style={{
@@ -126,22 +115,17 @@ export function AsciiImage({ src, alt, className = "" }) {
         <img
           src={src}
           alt={alt}
-          className="h-full w-full object-cover object-center"
+          className="block h-full w-full object-cover object-center"
         />
       </div>
 
-      {/* Magnifying Glass Ring Border */}
+      {/* Magnifying Glass Ring */}
       {isHovered && (
         <div
-          className="pointer-events-none absolute size-47.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white/80 shadow-[0_0_25px_rgba(255,255,255,0.35)]"
+          className="pointer-events-none absolute size-190px -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white/80 shadow-[0_0_25px_rgba(255,255,255,0.35)]"
           style={{ left: mousePos.x, top: mousePos.y }}
         />
       )}
-
-      {/* ASCII Corner Tag */}
-      <span className="pointer-events-none absolute bottom-3 left-3 border border-gray-800 bg-black/85 px-2.5 py-1 font-mono text-[10px] tracking-widest text-gray-400">
-        [ASCII_SCAN // HOVER_LENS]
-      </span>
     </div>
   );
 }

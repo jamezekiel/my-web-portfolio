@@ -68,7 +68,7 @@ function App() {
             +---[ ROOT@JUMAWAN:~# ./INIT_PORTFOLIO.SH ]---+
           </div>
 
-          <h1 className="mt-1 font-mono text-2xl font-extrabold tracking-tight text-gray-100 sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl">
+          <h1 className="mt-1 font-mono text-2xl font-extrabold tracking-tight text-gray-100 sm:text-4xl md:text-5xl lg:text-5xl xl:text-7xl">
             <span className="text-gray-500">&gt; </span>
             <AsciiText text="HELLO, WORLD! I'M JAMES EZEKIEL JUMAWAN" />
           </h1>
@@ -87,7 +87,7 @@ function App() {
         <AsciiImage
           src="/my-photo.png"
           alt="James Ezekiel Jumawan"
-          className="w-72 shrink-0 sm:w-96 md:w-80 lg:w-100 xl:w-115"
+          className="h-72 w-72 shrink-0 sm:h-96 sm:w-96 md:h-80 md:w-80 lg:h-420px lg:w-420px xl:h-480px xl:w-480px"
         />
       </header>
 
@@ -114,18 +114,33 @@ function App() {
             </p>
             <p className="mt-4 text-lg leading-relaxed font-bold text-gray-300 sm:text-2xl md:text-3xl lg:text-4xl">
               <span className="text-gray-500">&gt; </span>
-              I&apos;m a <span className="bg-white/10 px-2 py-0.5 text-white">[Front-end]</span> developer that spends time building ideas into projects to bring them to life.
+              I&apos;m a{" "}
+              <span className="bg-white/10 px-2 py-0.5 text-white">
+                [Front-end]
+              </span>{" "}
+              developer that spends time building ideas into projects to bring
+              them to life.
             </p>
             <p className="mt-6 text-lg leading-relaxed font-bold text-gray-300 sm:text-2xl md:text-3xl lg:text-4xl">
-              <span className="text-gray-500">&gt; </span>
-              I build <span className="bg-white/10 px-2 py-0.5 text-white">[Systems]</span> and <span className="bg-white/10 px-2 py-0.5 text-white">[Games]</span> as part of my creative process.
+              <span className="text-gray-500">&gt; </span>I build{" "}
+              <span className="bg-white/10 px-2 py-0.5 text-white">
+                [Systems]
+              </span>{" "}
+              and{" "}
+              <span className="bg-white/10 px-2 py-0.5 text-white">
+                [Games]
+              </span>{" "}
+              as part of my creative process.
             </p>
           </div>
         </div>
       </section>
 
       {/* PORTFOLIO SECTION */}
-      <section id="Portfolio" className="relative z-10 mx-auto max-w-7xl px-6 py-12 sm:px-10 md:py-16">
+      <section
+        id="Portfolio"
+        className="relative z-10 mx-auto max-w-7xl px-6 py-12 sm:px-10 md:py-16"
+      >
         <p className="text-center font-mono text-xs tracking-widest text-gray-500">
           // SECTION_02 :: LS -LA /WORK/ARCHIVES
         </p>
@@ -182,11 +197,13 @@ function App() {
               images={[
                 {
                   src: "/eskinita-first-map.avif",
-                  description: "The initial version of the horror map, created using Blender. This stage focused on building the environment layout, including the placement of houses, barriers, fences, trees, and other structural elements. It served as the foundation for the map's overall design before being developed into the final environment.",
+                  description:
+                    "The initial version of the horror map, created using Blender. This stage focused on building the environment layout, including the placement of houses, barriers, fences, trees, and other structural elements. It served as the foundation for the map's overall design before being developed into the final environment.",
                 },
                 {
                   src: "/eskinita-map.jpg",
-                  description: "The final version of the horror map, developed in Unity. The environment features a dark nighttime setting with dim street lighting, surrounding buildings, and a vehicle to create an eerie and unsettling atmosphere. The map transforms the initial 3D layout into an immersive horror environment, with a focus on lighting, environmental design, and atmosphere.",
+                  description:
+                    "The final version of the horror map, developed in Unity. The environment features a dark nighttime setting with dim street lighting, surrounding buildings, and a vehicle to create an eerie and unsettling atmosphere. The map transforms the initial 3D layout into an immersive horror environment, with a focus on lighting, environmental design, and atmosphere.",
                 },
               ]}
             />
@@ -198,11 +215,13 @@ function App() {
               images={[
                 {
                   src: "/rep-map.jpg",
-                  description: "The initial map layout, modeled in Blender, featuring a compact urban environment filled with multiple buildings arranged throughout the area. This stage focused on designing the map's structure, building placement, and overall environment layout, serving as the foundation for the shooter game's level design.",
+                  description:
+                    "The initial map layout, modeled in Blender, featuring a compact urban environment filled with multiple buildings arranged throughout the area. This stage focused on designing the map's structure, building placement, and overall environment layout, serving as the foundation for the shooter game's level design.",
                 },
                 {
                   src: "/rep-map-2.jpg",
-                  description: "The final map, developed in Unity, featuring a large outdoor environment with mountainous terrain, a coastal area, trees, and scattered structures. The initial urban layout was transformed into a more open 3D environment, designed for shooter gameplay and exploration.",
+                  description:
+                    "The final map, developed in Unity, featuring a large outdoor environment with mountainous terrain, a coastal area, trees, and scattered structures. The initial urban layout was transformed into a more open 3D environment, designed for shooter gameplay and exploration.",
                 },
               ]}
             />

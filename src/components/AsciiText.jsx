@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from "react";
 
-const GLYPHS = "@#$%&*+=-:/\\|<>[]{}~^01";
+const GLYPHS = "@#$%*<>[]{}~";
 
 export function AsciiText({ text, className = "", scrambleOnHover = true }) {
   const [display, setDisplay] = useState(text);
