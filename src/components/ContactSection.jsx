@@ -1,3 +1,151 @@
+import { useState, useEffect } from "react";
+import {
+  collection,
+  addDoc,
+  deleteDoc,
+  onSnapshot,
+  query,
+  orderBy,
+  doc,
+  updateDoc,
+  increment,
+  serverTimestamp,
+} from "firebase/firestore";
+import { db } from "../firebase";
+import { AdminControls } from "./AdminControls.jsx";
+import { AsciiText } from "./AsciiText.jsx";
+
+export function ContactSection() {
+  // --- CONTACT FORM STATE (LEFT) ---
+  const [formStatus, setFormStatus] = useState("");
+  const [isSending, setIsSending] = useState(false);
+
+  // --- LIVE COMMENTS & ADMIN STATE (RIGHT) ---
+  const [comments, setComments] = useState([]);
+  const [viewerName, setViewerName] = useState("");
+  const [commentText, setCommentText] = useState("");
+  const [isPosting, setIsPosting] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
+
+  // Track which comments this browser already liked/disliked
+  const [voted, setVoted] = useState(() => {
+    const saved = localStorage.getItem("portfolio_votes");
+    return saved ? JSON.parse(saved) : {};
+  });
+
+  // Listen to live comments in real time
+  useEffect(() => {
+    const q = query(collection(db, "comments"), orderBy("createdAt", "desc"));
+    const unsubscribe = onSnapshot(q, (snapshot) => {
+      const liveData = snapshot.docs.map((docItem) => ({
+        id: docItem.id,
+        ...docItem.data(),
+      }));
+      setComments(liveData);
+    });
+    return () => unsubscribe();
+  }, []);
+
+  // Save Contact Message directly to Firebase Firestore
+  const handleContactSubmit = async (e) => {
+    e.preventDefault();
+    if (isSending) return;
+
+    setIsSending(true);
+    setFormStatus("[TRANSMITTING_PACKET...]");
+
+    const formData = new FormData(e.target);
+
+    try {
+      await addDoc(collection(db, "messages"), {
+        name: formData.get("name").trim(),
+        email: formData.get("email").trim(),
+        message: formData.get("message").trim(),
+        createdAt: serverTimestamp(),
+      });
+      setFormStatus("[200_OK :: MESSAGE_SENT]");
+      e.target.reset();
+    } catch (error) {
+      console.error("Error sending message:", error);
+      setFormStatus("[500_ERR :: FAILED_TO_SEND]");
+    } finally {
+      setIsSending(false);
+    }
+  };
+
+  // Post a Live Comment
+  const handlePostComment = async (e) => {
+    e.preventDefault();
+    if (!viewerName.trim() || !commentText.trim() || isPosting) return;
+
+    setIsPosting(true);
+    try {
+      await addDoc(collection(db, "comments"), {
+        name: viewerName.trim(),
+        message: commentText.trim(),
+        likes: 0,
+        dislikes: 0,
+        hidden: false,
+        createdAt: serverTimestamp(),
+      });
+      setCommentText("");
+    } catch (error) {
+      console.error("Error posting comment:", error);
+    } finally {
+      setIsPosting(false);
+    }
+  };
+
+  // Admin Only: Toggle Hide / Unhide on a Comment
+  const handleToggleHide = async (commentId, currentHidden) => {
+    if (!isAdmin) return;
+    try {
+      await updateDoc(doc(db, "comments", commentId), {
+        hidden: !currentHidden,
+      });
+    } catch (error) {
+      console.error("Error hiding/unhiding comment:", error);
+    }
+  };
+
+  // Admin Only: Permanently Delete a Comment
+  const handleDeleteComment = async (commentId) => {
+    if (!isAdmin) return;
+    try {
+      await deleteDoc(doc(db, "comments", commentId));
+    } catch (error) {
+      console.error("Error deleting comment:", error);
+    }
+  };
+
+  // Handle Live Like / Dislike
+  const handleVote = async (commentId, type) => {
+    const previousVote = voted[commentId];
+    if (previousVote === type) return;
+
+    const commentRef = doc(db, "comments", commentId);
+    const updates = {};
+
+    if (type === "like") {
+      updates.likes = increment(1);
+      if (previousVote === "dislike") updates.dislikes = increment(-1);
+    } else {
+      updates.dislikes = increment(1);
+      if (previousVote === "like") updates.likes = increment(-1);
+    }
+
+    const updatedVotes = { ...voted, [commentId]: type };
+    setVoted(updatedVotes);
+    localStorage.setItem("portfolio_votes", JSON.stringify(updatedVotes));
+
+    await updateDoc(commentRef, updates);
+  };
+
+  // Visitors only see unhidden comments; Admin sees all comments
+  const visibleComments = isAdmin
+    ? comments
+    : comments.filter((item) => !item.hidden);
+
   return (
     <section
       id="Contact"
@@ -204,3 +352,4 @@
       </div>
     </section>
   );
+}
