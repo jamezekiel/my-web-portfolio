@@ -59,7 +59,7 @@ export function SocialLinks({ className = "" }) {
           rel="noopener noreferrer"
           aria-label={social.name}
           title={social.name}
-          className="flex size-10 items-center justify-center rounded-full border border-gray-800 bg-gray-900/60 text-gray-400 backdrop-blur-md transition-all duration-300 active:scale-95 hover:-translate-y-1 hover:border-white hover:bg-white hover:text-black sm:size-11"
+          className="flex size-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-gray-300 shadow-lg backdrop-blur-xl transition-all duration-300 active:scale-95 hover:-translate-y-1 hover:border-white hover:bg-white hover:text-black sm:size-11"
         >
           {social.svg}
         </a>
