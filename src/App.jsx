@@ -87,7 +87,7 @@ function App() {
         <AsciiImage
           src="/my-photo.png"
           alt="James Ezekiel Jumawan"
-          className="h-72 w-72 shrink-0 sm:h-96 sm:w-96 md:h-80 md:w-80 lg:h-420px lg:w-420px xl:h-480px xl:w-480px"
+          className="h-80 w-80 shrink-0 sm:h-104 sm:w-104 md:h-96 md:w-96 lg:h-120 lg:w-120 xl:h-140 xl:w-140"
         />
       </header>
 
