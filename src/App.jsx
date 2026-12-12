@@ -40,22 +40,22 @@ function App() {
         <ul className="mx-auto flex flex-wrap items-center justify-center gap-4 font-mono text-[11px] font-bold tracking-widest text-gray-400 sm:gap-8 md:gap-10 md:text-sm">
           <li>
             <a href="#Home" className="transition hover:text-white">
-              [01_HOME]
+              [HOME]
             </a>
           </li>
           <li>
             <a href="#About" className="transition hover:text-white">
-              [02_ABOUT]
+              [ABOUT]
             </a>
           </li>
           <li>
             <a href="#Portfolio" className="transition hover:text-white">
-              [03_PORTFOLIO]
+              [PORTFOLIO]
             </a>
           </li>
           <li>
             <a href="#Contact" className="transition hover:text-white">
-              [04_CONTACT]
+              [CONTACT]
             </a>
           </li>
         </ul>
