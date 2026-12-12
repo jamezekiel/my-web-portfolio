@@ -33,7 +33,10 @@ export function AsciiImage({ src, alt, className = "" }) {
       offscreen.height = height;
       const offCtx = offscreen.getContext("2d");
 
-      const scale = Math.max(width / img.naturalWidth, height / img.naturalHeight);
+      const scale = Math.max(
+        width / img.naturalWidth,
+        height / img.naturalHeight,
+      );
       const drawW = img.naturalWidth * scale;
       const drawH = img.naturalHeight * scale;
       const offsetX = (width - drawW) / 2;
@@ -66,7 +69,9 @@ export function AsciiImage({ src, alt, className = "" }) {
           if (alpha < 40) continue;
 
           const brightness = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-          const charIndex = Math.floor((1 - brightness) * (ASCII_CHARS.length - 1));
+          const charIndex = Math.floor(
+            (1 - brightness) * (ASCII_CHARS.length - 1),
+          );
           const char = ASCII_CHARS[charIndex] || ".";
 
           ctx.fillStyle = `rgba(229, 231, 235, ${Math.max(0.25, brightness)})`;
@@ -121,7 +126,7 @@ export function AsciiImage({ src, alt, className = "" }) {
       {/* Magnifying Glass Ring */}
       {isHovered && (
         <div
-          className="pointer-events-none absolute size-[180px] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white/80 shadow-[0_0_25px_rgba(255,255,255,0.35)]"
+          className="pointer-events-none absolute size-45 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white/80 shadow-[0_0_25px_rgba(255,255,255,0.35)]"
           style={{ left: mousePos.x, top: mousePos.y }}
         />
       )}
