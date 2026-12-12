@@ -66,23 +66,12 @@ function App() {
         </ul>
       </nav>
 
-      {/* HERO SECTION */}
+            {/* HERO SECTION */}
       <header className="relative z-10 mx-auto flex max-w-7xl flex-col-reverse items-center justify-between gap-10 px-6 pt-32 pb-12 sm:px-10 md:pt-40 md:pb-16 lg:flex-row lg:gap-12 lg:px-16 xl:py-28">
         <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
           <div className="mb-4 rounded-lg border border-white/15 bg-white/4 px-3.5 py-1.5 font-mono text-xs tracking-widest text-gray-300 shadow-lg backdrop-blur-xl">
             +---[ ROOT@JUMAWAN:~# ./INIT_PORTFOLIO.SH ]---+
           </div>
-
-          <pre
-            aria-hidden="true"
-            className="mb-3 hidden overflow-x-auto font-mono text-[8px] leading-2.5 text-gray-400 select-none sm:block md:text-[10px] md:leading-3"
-          >
-{`     _   _    __  __ _____ ____    _____ __________ _  _______ _____ _     
-    | | / \\  |  \\/  | ____/ ___|  | ____|__  / ____| |/ /_ _| ____| |    
- _  | |/ _ \\ | |\\/| |  _| \\___ \\  |  _|   / /|  _| | ' / | ||  _| | |    
-| |_| / ___ \\| |  | | |___ ___) | | |___ / /_| |___| . \\ | || |___| |___ 
- \\___/_/   \\_\\_|  |_|_____|____/  |_____/____|_____|_|\\_\\___|_____|_____|`}
-          </pre>
 
           <h1 className="mt-1 font-mono text-2xl font-extrabold tracking-tight text-gray-100 sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl">
             <span className="text-gray-500">&gt; </span>
