@@ -8,116 +8,142 @@ import { ContactSection } from "./components/ContactSection.jsx";
 import { Footer } from "./components/Footer.jsx";
 import { CursorTrail } from "./components/CursorTrail.jsx";
 import { AsciiImage } from "./components/AsciiImage.jsx";
+import { AsciiText } from "./components/AsciiText.jsx";
 
 function App() {
   const [activeTab, setActiveTab] = useState("projects");
 
   return (
-    <div id="Home" className="relative min-h-screen overflow-x-hidden bg-[#050505] text-gray-200 selection:bg-white selection:text-black">
+    <div
+      id="Home"
+      className="relative min-h-screen overflow-x-hidden bg-[#050505] font-mono text-gray-200 selection:bg-white selection:text-black"
+    >
       {/* DARK BACKGROUND + VERTICAL CASTING LIGHT BEAM + ASCII DOT MATRIX */}
       <div className="pointer-events-none fixed inset-0 z-0">
-        {/* Subtle ASCII / Terminal Dot Grid */}
         <div
           className="absolute inset-0 opacity-20"
           style={{
             backgroundImage: "radial-gradient(#6b7280 1px, transparent 1px)",
-            backgroundSize: "18px 18px",
+            backgroundSize: "16px 16px",
           }}
         />
-        {/* Vertical Spotlight Beam Casting Downward */}
-        <div className="absolute -top-32 left-1/2 h-[85vh] w-170 -translate-x-1/2 bg-linear-to-b from-white/15 via-white/5 to-transparent blur-3xl" />
-        <div className="absolute top-0 left-1/2 h-[60vh] w-45 -translate-x-1/2 bg-linear-to-b from-white/20 via-white/5 to-transparent blur-2xl" />
+        {/* Vertical Spotlight Beam */}
+        <div className="absolute -top-32 left-1/2 h-[90vh] w-170 -translate-x-1/2 bg-linear-to-b from-white/15 via-white/5 to-transparent blur-3xl" />
+        <div className="absolute top-0 left-1/2 h-[65vh] w-40 -translate-x-1/2 bg-linear-to-b from-white/25 via-white/5 to-transparent blur-2xl" />
       </div>
 
       {/* CURSOR TRAIL EFFECT */}
       <CursorTrail />
 
-      {/* FLOATING NAVBAR */}
-      <nav className="fixed top-5 left-1/2 z-40 w-fit max-w-[92vw] -translate-x-1/2 rounded-full border border-gray-700/80 bg-black/70 px-8 py-3 shadow-[0_10px_35px_rgba(0,0,0,0.85)] backdrop-blur-xl sm:px-14 sm:py-4">
-        <ul className="mx-auto flex flex-wrap items-center justify-center gap-5 font-mono text-[11px] font-bold tracking-widest text-gray-400 sm:gap-10 md:gap-12 md:text-sm">
+      {/* FLOATING ASCII NAVBAR */}
+      <nav className="fixed top-5 left-1/2 z-40 w-fit max-w-[94vw] -translate-x-1/2 rounded-xl border border-gray-700/80 bg-black/80 px-6 py-3 shadow-[0_10px_35px_rgba(0,0,0,0.9)] backdrop-blur-xl sm:px-12 sm:py-3.5">
+        <ul className="mx-auto flex flex-wrap items-center justify-center gap-4 font-mono text-[11px] font-bold tracking-widest text-gray-400 sm:gap-8 md:gap-10 md:text-sm">
           <li>
             <a href="#Home" className="transition hover:text-white">
-              [HOME]
+              [01_HOME]
             </a>
           </li>
           <li>
             <a href="#About" className="transition hover:text-white">
-              [ABOUT]
+              [02_ABOUT]
             </a>
           </li>
           <li>
             <a href="#Portfolio" className="transition hover:text-white">
-              [PORTFOLIO]
+              [03_PORTFOLIO]
             </a>
           </li>
           <li>
             <a href="#Contact" className="transition hover:text-white">
-              [CONTACT]
+              [04_CONTACT]
             </a>
           </li>
         </ul>
       </nav>
 
-      {/* HERO SECTION (Extra top padding for floating navbar) */}
+      {/* HERO SECTION */}
       <header className="relative z-10 mx-auto flex max-w-7xl flex-col-reverse items-center justify-between gap-10 px-6 pt-32 pb-12 sm:px-10 md:pt-40 md:pb-16 lg:flex-row lg:gap-12 lg:px-16 xl:py-28">
         <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
-          <span className="mb-3 rounded-full border border-gray-800 bg-black/70 px-3.5 py-1 font-mono text-xs tracking-widest text-gray-400">
-            &gt;_ SYSTEM.ONLINE // PORTFOLIO_V2
-          </span>
+          <div className="mb-4 border border-gray-800 bg-black/80 px-3.5 py-1.5 font-mono text-xs tracking-widest text-gray-400">
+            +---[ ROOT@JUMAWAN:~# ./INIT_PORTFOLIO.SH ]---+
+          </div>
 
-          <h1 className="mt-0 font-['Gasoek_One'] text-2xl leading-tight text-gray-100 sm:text-4xl md:text-6xl lg:text-6xl xl:text-7xl">
-            Hello, World! <br /> I'm JAMES EZEKIEL JUMAWAN
+          {/* ASCII BLOCK BANNER + SCRAMBLE NAME */}
+          <pre
+            aria-hidden="true"
+            className="mb-3 hidden overflow-x-auto font-mono text-[8px] leading-2.25 text-gray-400 select-none sm:block md:text-[10px] md:leading-2.75"
+          >
+{`     _   _    __  __ _____ ____    _____ __________ _  _______ _____ _     
+    | | / \\  |  \\/  | ____/ ___|  | ____|__  / ____| |/ /_ _| ____| |    
+ _  | |/ _ \\ | |\\/| |  _| \\___ \\  |  _|   / /|  _| | ' / | ||  _| | |    
+| |_| / ___ \\| |  | | |___ ___) | | |___ / /_| |___| . \\ | || |___| |___ 
+ \\___/_/   \\_\\_|  |_|_____|____/  |_____/____|_____|_|\\_\\___|_____|_____|`}
+          </pre>
+
+          <h1 className="mt-1 font-mono text-2xl font-extrabold tracking-tight text-gray-100 sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl">
+            <span className="text-gray-500">&gt; </span>
+            <AsciiText text="HELLO, WORLD! I'M JAMES EZEKIEL JUMAWAN" />
           </h1>
 
-          <h2 className="mt-4 min-h-8 font-mono text-xl font-bold text-gray-400 sm:min-h-10 sm:text-2xl md:text-3xl lg:text-4xl">
-            <span className="mr-2 text-gray-500">$</span>
+          <h2 className="mt-4 min-h-8 font-mono text-lg font-bold text-gray-400 sm:min-h-10 sm:text-xl md:text-2xl lg:text-3xl">
+            <span className="mr-2 text-gray-500">$ role --current:</span>
             <TypingText />
-            <span className="ml-1 inline-block h-5 w-2 animate-pulse bg-white align-middle sm:h-6 md:h-7"></span>
+            <span className="ml-1 inline-block h-5 w-2.5 animate-pulse bg-white align-middle sm:h-6"></span>
           </h2>
 
           {/* SOCIAL ICON BUTTONS */}
           <SocialLinks className="mt-6 justify-center lg:justify-start" />
         </div>
 
-        {/* ASCII PORTRAIT WITH MAGNIFYING GLASS HOVER REVEAL */}
+        {/* FIXED-ASPECT ASCII PORTRAIT WITH MAGNIFYING LENS */}
         <AsciiImage
           src="/my-photo.png"
           alt="James Ezekiel Jumawan"
-          className="h-72 w-72 shrink-0 sm:h-96 sm:w-96 md:h-80 md:w-80 lg:h-105 lg:w-105 xl:h-125 xl:w-125"
+          className="w-72 shrink-0 sm:w-96 md:w-80 lg:w-100 xl:w-115"
         />
       </header>
 
       {/* ASCII DIVIDER */}
       <div className="relative z-10 mx-auto max-w-7xl overflow-hidden px-6 font-mono text-xs tracking-widest text-gray-700 select-none sm:px-10">
-        ====================================================================================================
+        +==================================================================================================+
       </div>
 
       {/* ABOUT SECTION */}
-      <div id="About" className="relative z-10">
-        <div className="mx-auto flex max-w-7xl flex-col gap-8 px-6 py-12 sm:px-10 md:py-16">
-          <div className="flex items-center gap-3">
-            <span className="font-mono text-sm text-gray-500">// 01</span>
-            <h1 className="font-['Gasoek_One'] text-4xl font-normal text-gray-200 sm:text-5xl md:text-6xl xl:text-8xl">
-              ABOUT ME
-            </h1>
+      <section id="About" className="relative z-10">
+        <div className="mx-auto flex max-w-7xl flex-col gap-6 px-6 py-12 sm:px-10 md:py-16">
+          <div className="flex flex-col gap-1">
+            <span className="font-mono text-xs tracking-widest text-gray-500">
+              // SECTION_01 :: BIOGRAPHY.TXT
+            </span>
+            <h2 className="font-mono text-3xl font-extrabold tracking-tight text-gray-100 sm:text-5xl md:text-6xl">
+              <AsciiText text="[ ABOUT_ME ]" />
+            </h2>
           </div>
-          <p className="mt-6 text-justify text-2xl font-extrabold text-gray-400 sm:text-4xl md:mt-12 md:text-5xl lg:text-6xl">
-            I'm a <span className="text-gray-200">Front-end</span> developer that spends time building ideas into projects to bring them to life.
-          </p>
-          <p className="mt-4 text-justify text-2xl font-extrabold text-gray-400 sm:text-4xl md:mt-8 md:text-5xl lg:text-6xl">
-            I build <span className="text-gray-200">Systems</span> and <span className="text-gray-200">Games</span> as part of my creative process.
-          </p>
+
+          <div className="mt-4 rounded-xl border border-gray-800 bg-black/60 p-6 font-mono backdrop-blur-md sm:p-10">
+            <p className="text-xs tracking-widest text-gray-500">
+              /* CAT /HOME/JAMES/README.MD */
+            </p>
+            <p className="mt-4 text-lg leading-relaxed font-bold text-gray-300 sm:text-2xl md:text-3xl lg:text-4xl">
+              <span className="text-gray-500">&gt; </span>
+              I&apos;m a <span className="bg-white/10 px-2 py-0.5 text-white">[Front-end]</span> developer that spends time building ideas into projects to bring them to life.
+            </p>
+            <p className="mt-6 text-lg leading-relaxed font-bold text-gray-300 sm:text-2xl md:text-3xl lg:text-4xl">
+              <span className="text-gray-500">&gt; </span>
+              I build <span className="bg-white/10 px-2 py-0.5 text-white">[Systems]</span> and <span className="bg-white/10 px-2 py-0.5 text-white">[Games]</span> as part of my creative process.
+            </p>
+          </div>
         </div>
-      </div>
+      </section>
 
       {/* PORTFOLIO SECTION */}
-      <div id="Portfolio" className="relative z-10 mx-auto max-w-7xl px-6 py-12 sm:px-10 md:py-16">
+      <section id="Portfolio" className="relative z-10 mx-auto max-w-7xl px-6 py-12 sm:px-10 md:py-16">
         <p className="text-center font-mono text-xs tracking-widest text-gray-500">
-          [ DIRECTORY // WORK_&_EXPERIENCE ]
+          // SECTION_02 :: LS -LA /WORK/ARCHIVES
         </p>
-        <h1 className="mt-2 text-center font-['Gasoek_One'] text-4xl font-normal text-gray-200 sm:text-5xl md:text-6xl xl:text-8xl">
-          PORTFOLIO
-        </h1>
+        <h2 className="mt-2 text-center font-mono text-3xl font-extrabold tracking-tight text-gray-100 sm:text-5xl md:text-6xl">
+          <AsciiText text="[ PORTFOLIO_DIRECTORY ]" />
+        </h2>
 
         {/* PROJECTS, ACHIEVEMENTS & TECH STACK TOGGLE */}
         <TabToggle
@@ -126,7 +152,7 @@ function App() {
           tabs={[
             { id: "projects", label: "PROJECTS" },
             { id: "achievements", label: "ACHIEVEMENTS" },
-            { id: "techstack", label: "TECH STACK" },
+            { id: "techstack", label: "TECH_STACK" },
           ]}
         />
 
@@ -135,14 +161,14 @@ function App() {
           <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             <PortfolioCard
               image="/img-pos.png"
-              tag="School Project"
+              tag="School_Project"
               title="Project Management System"
               description="Project Management System is a school-based project using HTML5, CSS3, JavaScript (Back-end library, JS Modules). This project serves as the last activity in my school-year in Senior High School, it includes back-end library where we must create our own modules to function the website, Me and my partner developed this project in just 3-Days."
             />
 
             <PortfolioCard
               image="/web-custom.png"
-              tag="Side Project"
+              tag="Side_Project"
               title="Custom Web Development Project"
               description="A web development project focused on exploring and implementing web architecture solutions, applying modern development practices, and building functional, structured, and maintainable web applications."
             />
@@ -200,51 +226,58 @@ function App() {
           <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             <PortfolioCard
               image="/coding-foundations.png"
+              tag="Cert"
               title="Coding Foundations"
               description="Obtained the 'Coding Foundations' course — September 12, 2024."
             />
 
             <PortfolioCard
               image="/front-end.png"
+              tag="Cert"
               title="Front-end for Beginners"
               description="Obtained the 'Front-end for Beginners' course — September 11, 2024."
             />
 
             <PortfolioCard
               image="/web-devt.png"
+              tag="Cert"
               title="Web Development"
               description="Obtained the 'Web Development' course — August 29, 2024."
             />
 
             <PortfolioCard
               image="/intro-to-html.png"
+              tag="Cert"
               title="Introduction to HTML"
               description="Obtained the 'Introduction to HTML' course — September 01, 2024."
             />
 
             <PortfolioCard
               image="/intro-to-css.png"
+              tag="Cert"
               title="Introduction to CSS"
               description="Obtained the 'Introduction to CSS' course — September 03, 2024."
             />
 
             <PortfolioCard
               image="/intro-to-js.png"
+              tag="Cert"
               title="Introduction to JavaScript"
               description="Obtained the 'Introduction to JavaScript' course — September 01, 2024."
             />
 
             <PortfolioCard
               image="/js-inter.png"
+              tag="Cert"
               title="JavaScript Intermediate"
               description="Obtained the 'JavaScript Intermediate' course — September 04, 2024."
             />
           </div>
         )}
 
-        {/* TECH STACK 3x3 GRID */}
+        {/* TECH STACK 3x4 GRID */}
         {activeTab === "techstack" && <TechStack />}
-      </div>
+      </section>
 
       {/* CONTACT & LIVE WALL SECTION */}
       <div className="relative z-10">

@@ -1,10 +1,13 @@
 import { useEffect, useState } from "react";
 
 const TITLE_WORDS = [
-  "Front-End Developer",
-  "React & Node.js",
-  "TailwindCSS",
+  "FRONT-END_DEVELOPER",
+  "REACT_&_NODE.JS",
+  "TAILWINDCSS_ENGINEER",
+  "SYSTEMS_&_GAME_DEV",
 ];
+
+const GLYPHS = "@#$%&*+=-:/\\|<>[]01";
 
 export function TypingText() {
   const [wordIndex, setWordIndex] = useState(0);
@@ -13,23 +16,37 @@ export function TypingText() {
 
   useEffect(() => {
     const currentWord = TITLE_WORDS[wordIndex];
-    const typingSpeed = isDeleting ? 50 : 100;
+    const isFinishedTyping = !isDeleting && text === currentWord;
+    const isFinishedDeleting = isDeleting && text === "";
+
+    const delay = isFinishedTyping ? 1600 : isDeleting ? 45 : 85;
 
     const timer = setTimeout(() => {
-      if (!isDeleting && text === currentWord) {
-        setTimeout(() => setIsDeleting(true), 1500);
-      } else if (isDeleting && text === "") {
+      if (isFinishedTyping) {
+        setIsDeleting(true);
+      } else if (isFinishedDeleting) {
         setIsDeleting(false);
         setWordIndex((prev) => (prev + 1) % TITLE_WORDS.length);
+      } else if (isDeleting) {
+        setText(currentWord.substring(0, text.length - 1));
       } else {
-        setText(
-          currentWord.substring(0, text.length + (isDeleting ? -1 : 1))
-        );
+        const nextLen = text.length + 1;
+        const nextChar = currentWord[nextLen - 1];
+        const randomGlyph =
+          nextChar === "_"
+            ? "_"
+            : GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+
+        // Flash an ASCII glyph before locking the real character
+        setText(currentWord.substring(0, nextLen - 1) + randomGlyph);
+        setTimeout(() => {
+          setText(currentWord.substring(0, nextLen));
+        }, 35);
       }
-    }, typingSpeed);
+    }, delay);
 
     return () => clearTimeout(timer);
   }, [text, isDeleting, wordIndex]);
 
-  return <span>{text}</span>;
+  return <span className="font-mono tracking-wider">{text}</span>;
 }
