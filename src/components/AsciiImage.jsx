@@ -27,38 +27,37 @@ export function AsciiImage({ src, alt, className = "" }) {
       canvas.width = width;
       canvas.height = height;
 
+      // 1. Draw the image onto an offscreen canvas at the EXACT same pixel size & object-cover math as CSS
+      const offscreen = document.createElement("canvas");
+      offscreen.width = width;
+      offscreen.height = height;
+      const offCtx = offscreen.getContext("2d");
+
+      const scale = Math.max(width / img.naturalWidth, height / img.naturalHeight);
+      const drawW = img.naturalWidth * scale;
+      const drawH = img.naturalHeight * scale;
+      const offsetX = (width - drawW) / 2;
+      const offsetY = (height - drawH) / 2;
+
+      offCtx.drawImage(img, offsetX, offsetY, drawW, drawH);
+      const pixels = offCtx.getImageData(0, 0, width, height).data;
+
+      // 2. Sample characters directly from those exact pixel coordinates
       const ctx = canvas.getContext("2d");
       ctx.clearRect(0, 0, width, height);
 
       const fontSize = 8;
       const lineHeight = 8;
       ctx.font = `bold ${fontSize}px monospace`;
+      ctx.textBaseline = "top";
       const charWidth = ctx.measureText("M").width || fontSize * 0.6;
 
-      const cols = Math.max(1, Math.floor(width / charWidth));
-      const rows = Math.max(1, Math.floor(height / lineHeight));
+      for (let y = 0; y < height; y += lineHeight) {
+        for (let x = 0; x < width; x += charWidth) {
+          const px = Math.min(width - 1, Math.floor(x + charWidth / 2));
+          const py = Math.min(height - 1, Math.floor(y + lineHeight / 2));
+          const i = (py * width + px) * 4;
 
-      // Draw the image onto an offscreen canvas with the EXACT same aspect-fit/cover math as CSS object-cover
-      const offscreen = document.createElement("canvas");
-      offscreen.width = cols;
-      offscreen.height = rows;
-      const offCtx = offscreen.getContext("2d");
-
-      const scale = Math.max(cols / img.naturalWidth, rows / img.naturalHeight);
-      const drawW = img.naturalWidth * scale;
-      const drawH = img.naturalHeight * scale;
-      const offsetX = (cols - drawW) / 2;
-      const offsetY = (rows - drawH) / 2;
-
-      offCtx.drawImage(img, offsetX, offsetY, drawW, drawH);
-      const pixels = offCtx.getImageData(0, 0, cols, rows).data;
-
-      ctx.font = `bold ${fontSize}px monospace`;
-      ctx.textBaseline = "top";
-
-      for (let y = 0; y < rows; y++) {
-        for (let x = 0; x < cols; x++) {
-          const i = (y * cols + x) * 4;
           const r = pixels[i];
           const g = pixels[i + 1];
           const b = pixels[i + 2];
@@ -71,7 +70,7 @@ export function AsciiImage({ src, alt, className = "" }) {
           const char = ASCII_CHARS[charIndex] || ".";
 
           ctx.fillStyle = `rgba(229, 231, 235, ${Math.max(0.25, brightness)})`;
-          ctx.fillText(char, x * charWidth, y * lineHeight);
+          ctx.fillText(char, x, y);
         }
       }
     };
@@ -104,12 +103,12 @@ export function AsciiImage({ src, alt, className = "" }) {
       {/* Default ASCII Canvas Layer */}
       <canvas ref={canvasRef} className="block h-full w-full" />
 
-      {/* Circular Magnifying Glass Reveal Layer (Aligned 1:1 with Canvas) */}
+      {/* Circular Magnifying Glass Reveal Layer (100% Pixel-Matched) */}
       <div
-        className="pointer-events-none absolute inset-0 transition-opacity duration-200"
+        className="pointer-events-none absolute inset-0 transition-opacity duration-150"
         style={{
           opacity: isHovered ? 1 : 0,
-          clipPath: `circle(95px at ${mousePos.x}px ${mousePos.y}px)`,
+          clipPath: `circle(90px at ${mousePos.x}px ${mousePos.y}px)`,
         }}
       >
         <img
@@ -122,7 +121,7 @@ export function AsciiImage({ src, alt, className = "" }) {
       {/* Magnifying Glass Ring */}
       {isHovered && (
         <div
-          className="pointer-events-none absolute size-190px -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white/80 shadow-[0_0_25px_rgba(255,255,255,0.35)]"
+          className="pointer-events-none absolute size-[180px] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white/80 shadow-[0_0_25px_rgba(255,255,255,0.35)]"
           style={{ left: mousePos.x, top: mousePos.y }}
         />
       )}
