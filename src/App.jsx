@@ -32,7 +32,6 @@ function App() {
             backgroundSize: "16px 16px",
           }}
         />
-        {/* Vertical Spotlight Beam (Tailwind v4 canonical bg-linear-to-b) */}
         <div className="absolute -top-32 left-1/2 h-screen w-180 -translate-x-1/2 bg-linear-to-b from-white/20 via-white/8 to-transparent blur-3xl" />
         <div className="absolute top-0 left-1/2 h-160 w-52 -translate-x-1/2 bg-linear-to-b from-white/25 via-white/8 to-transparent blur-2xl" />
       </div>
@@ -45,28 +44,28 @@ function App() {
         <ul className="mx-auto flex flex-wrap items-center justify-center gap-4 font-mono text-xs font-bold tracking-widest text-gray-300 sm:gap-8 md:gap-10 md:text-sm">
           <li>
             <a href="#Home" className="transition hover:text-white">
-              [HOME]
+              [01_HOME]
             </a>
           </li>
           <li>
             <a href="#About" className="transition hover:text-white">
-              [ABOUT]
+              [02_ABOUT]
             </a>
           </li>
           <li>
             <a href="#Portfolio" className="transition hover:text-white">
-              [PORTFOLIO]
+              [03_PORTFOLIO]
             </a>
           </li>
           <li>
             <a href="#Contact" className="transition hover:text-white">
-              [CONTACT]
+              [04_CONTACT]
             </a>
           </li>
         </ul>
       </nav>
 
-            {/* HERO SECTION */}
+      {/* HERO SECTION */}
       <header className="relative z-10 mx-auto flex max-w-7xl flex-col-reverse items-center justify-between gap-10 px-6 pt-32 pb-12 sm:px-10 md:pt-40 md:pb-16 lg:flex-row lg:gap-12 lg:px-16 xl:py-28">
         <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
           <div className="mb-4 rounded-lg border border-white/15 bg-white/4 px-3.5 py-1.5 font-mono text-xs tracking-widest text-gray-300 shadow-lg backdrop-blur-xl">
@@ -101,8 +100,8 @@ function App() {
         +==================================================================================================+
       </div>
 
-      {/* ABOUT SECTION (FROSTED GLASS PANEL) */}
-      <section id="About" className="relative z-10">
+      {/* ABOUT SECTION */}
+      <section id="About" className="relative z-10 block h-auto w-full">
         <div className="mx-auto flex max-w-7xl flex-col gap-6 px-6 py-12 sm:px-10 md:py-16">
           <div className="flex flex-col gap-1">
             <span className="font-mono text-xs tracking-widest text-gray-500">
@@ -119,18 +118,33 @@ function App() {
             </p>
             <p className="mt-4 text-lg leading-relaxed font-bold text-gray-200 sm:text-2xl md:text-3xl lg:text-4xl">
               <span className="text-gray-500">&gt; </span>
-              I&apos;m a <span className="rounded border border-white/15 bg-white/10 px-2 py-0.5 text-white backdrop-blur-md">[Front-end]</span> developer that spends time building ideas into projects to bring them to life.
+              I&apos;m a{" "}
+              <span className="rounded border border-white/15 bg-white/10 px-2 py-0.5 text-white backdrop-blur-md">
+                [Front-end]
+              </span>{" "}
+              developer that spends time building ideas into projects to bring them to life.
             </p>
             <p className="mt-6 text-lg leading-relaxed font-bold text-gray-200 sm:text-2xl md:text-3xl lg:text-4xl">
               <span className="text-gray-500">&gt; </span>
-              I build <span className="rounded border border-white/15 bg-white/10 px-2 py-0.5 text-white backdrop-blur-md">[Systems]</span> and <span className="rounded border border-white/15 bg-white/10 px-2 py-0.5 text-white backdrop-blur-md">[Games]</span> as part of my creative process.
+              I build{" "}
+              <span className="rounded border border-white/15 bg-white/10 px-2 py-0.5 text-white backdrop-blur-md">
+                [Systems]
+              </span>{" "}
+              and{" "}
+              <span className="rounded border border-white/15 bg-white/10 px-2 py-0.5 text-white backdrop-blur-md">
+                [Games]
+              </span>{" "}
+              as part of my creative process.
             </p>
           </div>
         </div>
       </section>
 
       {/* PORTFOLIO SECTION */}
-      <section id="Portfolio" className="relative z-10 mx-auto max-w-7xl px-6 py-12 sm:px-10 md:py-16">
+      <section
+        id="Portfolio"
+        className="relative z-10 mx-auto mb-16 block h-auto w-full max-w-7xl px-6 py-12 sm:px-10 md:py-16"
+      >
         <p className="text-center font-mono text-xs tracking-widest text-gray-500">
           // SECTION_02 :: LS -LA /WORK/ARCHIVES
         </p>
@@ -149,9 +163,9 @@ function App() {
           ]}
         />
 
-        {/* PROJECTS 3x3 GRID */}
+        {/* PROJECTS GRID */}
         {activeTab === "projects" && (
-          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid h-auto grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             <PortfolioCard
               image="/img-pos.png"
               tag="School_Project"
@@ -187,11 +201,13 @@ function App() {
               images={[
                 {
                   src: "/eskinita-first-map.avif",
-                  description: "The initial version of the horror map, created using Blender. This stage focused on building the environment layout, including the placement of houses, barriers, fences, trees, and other structural elements. It served as the foundation for the map's overall design before being developed into the final environment.",
+                  description:
+                    "The initial version of the horror map, created using Blender. This stage focused on building the environment layout, including the placement of houses, barriers, fences, trees, and other structural elements. It served as the foundation for the map's overall design before being developed into the final environment.",
                 },
                 {
                   src: "/eskinita-map.jpg",
-                  description: "The final version of the horror map, developed in Unity. The environment features a dark nighttime setting with dim street lighting, surrounding buildings, and a vehicle to create an eerie and unsettling atmosphere. The map transforms the initial 3D layout into an immersive horror environment, with a focus on lighting, environmental design, and atmosphere.",
+                  description:
+                    "The final version of the horror map, developed in Unity. The environment features a dark nighttime setting with dim street lighting, surrounding buildings, and a vehicle to create an eerie and unsettling atmosphere. The map transforms the initial 3D layout into an immersive horror environment, with a focus on lighting, environmental design, and atmosphere.",
                 },
               ]}
             />
@@ -203,20 +219,22 @@ function App() {
               images={[
                 {
                   src: "/rep-map.jpg",
-                  description: "The initial map layout, modeled in Blender, featuring a compact urban environment filled with multiple buildings arranged throughout the area. This stage focused on designing the map's structure, building placement, and overall environment layout, serving as the foundation for the shooter game's level design.",
+                  description:
+                    "The initial map layout, modeled in Blender, featuring a compact urban environment filled with multiple buildings arranged throughout the area. This stage focused on designing the map's structure, building placement, and overall environment layout, serving as the foundation for the shooter game's level design.",
                 },
                 {
                   src: "/rep-map-2.jpg",
-                  description: "The final map, developed in Unity, featuring a large outdoor environment with mountainous terrain, a coastal area, trees, and scattered structures. The initial urban layout was transformed into a more open 3D environment, designed for shooter gameplay and exploration.",
+                  description:
+                    "The final map, developed in Unity, featuring a large outdoor environment with mountainous terrain, a coastal area, trees, and scattered structures. The initial urban layout was transformed into a more open 3D environment, designed for shooter gameplay and exploration.",
                 },
               ]}
             />
           </div>
         )}
 
-        {/* ACHIEVEMENTS 3x3 GRID */}
+        {/* ACHIEVEMENTS GRID */}
         {activeTab === "achievements" && (
-          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid h-auto grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             <PortfolioCard
               image="/coding-foundations.png"
               tag="Cert"
@@ -268,17 +286,17 @@ function App() {
           </div>
         )}
 
-        {/* TECH STACK 3x4 GRID */}
+        {/* TECH STACK GRID */}
         {activeTab === "techstack" && <TechStack />}
       </section>
 
       {/* CONTACT & LIVE WALL SECTION */}
-      <div className="relative z-10">
+      <div className="relative z-10 clear-both block h-auto w-full pt-8">
         <ContactSection />
       </div>
 
       {/* FOOTER */}
-      <div className="relative z-10">
+      <div className="relative z-10 block h-auto w-full">
         <Footer />
       </div>
     </div>
