@@ -22,7 +22,6 @@ export function TerminalLoader({ onComplete }) {
     let progressTimer;
     let exitTimer;
 
-    // Step through terminal lines one by one
     lineTimer = setInterval(() => {
       setVisibleLines((prev) => {
         if (prev < BOOT_SEQUENCE.length) {
@@ -33,7 +32,6 @@ export function TerminalLoader({ onComplete }) {
       });
     }, 220);
 
-    // Fill the ASCII folder-unpacking progress bar
     progressTimer = setInterval(() => {
       setProgress((prev) => {
         if (prev >= 100) {
@@ -64,18 +62,18 @@ export function TerminalLoader({ onComplete }) {
     }, 250);
   };
 
-  // Build 20-block ASCII progress bar
-  const filledBlocks = Math.round((progress / 100) * 20);
-  const emptyBlocks = 20 - filledBlocks;
+  // 16-block bar fits cleanly on narrow 320px mobile screens
+  const totalBlocks = 16;
+  const filledBlocks = Math.round((progress / 100) * totalBlocks);
+  const emptyBlocks = totalBlocks - filledBlocks;
   const asciiBar = `${"█".repeat(filledBlocks)}${"░".repeat(emptyBlocks)}`;
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex items-center justify-center bg-[#050505] p-4 font-mono text-gray-200 transition-all duration-500 ${
+      className={`fixed inset-0 z-50 flex items-center justify-center bg-[#050505] p-3 font-mono text-gray-200 transition-all duration-500 sm:p-4 ${
         isExiting ? "pointer-events-none scale-105 opacity-0" : "opacity-100"
       }`}
     >
-      {/* Subtle ASCII Dot Grid Background */}
       <div
         className="pointer-events-none absolute inset-0 opacity-20"
         style={{
@@ -84,35 +82,32 @@ export function TerminalLoader({ onComplete }) {
         }}
       />
 
-      {/* Terminal Window Box */}
-      <div className="relative z-10 w-full max-w-2xl overflow-hidden rounded-xl border border-gray-700 bg-black/90 shadow-[0_0_50px_rgba(255,255,255,0.08)]">
-        {/* Terminal Top Title Bar */}
-        <div className="flex items-center justify-between border-b border-gray-800 bg-gray-900/80 px-4 py-2.5 text-xs text-gray-400">
-          <div className="flex items-center gap-2">
-            <span className="size-2.5 rounded-full bg-gray-600"></span>
-            <span className="size-2.5 rounded-full bg-gray-500"></span>
-            <span className="size-2.5 rounded-full bg-white"></span>
-            <span className="ml-2 tracking-wider text-gray-300">
-              bash — james@portfolio: ~
+      <div className="relative z-10 w-full max-w-2xl overflow-hidden rounded-xl border border-gray-700 bg-black/90 shadow-2xl">
+        <div className="flex items-center justify-between gap-2 border-b border-gray-800 bg-gray-900/80 px-3 py-2 text-[11px] text-gray-400 sm:px-4 sm:py-2.5 sm:text-xs">
+          <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
+            <span className="size-2 shrink-0 rounded-full bg-gray-600 sm:size-2.5"></span>
+            <span className="size-2 shrink-0 rounded-full bg-gray-500 sm:size-2.5"></span>
+            <span className="size-2 shrink-0 rounded-full bg-white sm:size-2.5"></span>
+            <span className="ml-1 truncate tracking-wider text-gray-300 sm:ml-2">
+              bash — james@portfolio
             </span>
           </div>
 
           <button
             type="button"
             onClick={handleSkip}
-            className="cursor-pointer border border-gray-700 bg-black px-2.5 py-0.5 text-[10px] font-bold tracking-widest text-gray-400 transition hover:border-white hover:text-white"
+            className="shrink-0 cursor-pointer border border-gray-700 bg-black px-2 py-0.5 text-[10px] font-bold tracking-widest text-gray-400 transition hover:border-white hover:text-white sm:px-2.5"
           >
-            [SKIP_BOOT]
+            [SKIP]
           </button>
         </div>
 
-        {/* Terminal Body Output */}
-        <div className="flex min-h-72 flex-col justify-between p-5 text-xs leading-relaxed sm:p-7 sm:text-sm">
-          <div className="flex flex-col gap-1.5">
+        <div className="flex min-h-64 flex-col justify-between p-4 text-[11px] leading-relaxed sm:min-h-72 sm:p-7 sm:text-sm">
+          <div className="flex flex-col gap-1.5 wrap-break-word">
             {BOOT_SEQUENCE.slice(0, visibleLines).map((line, index) => {
               if (line.type === "cmd") {
                 return (
-                  <p key={index} className="font-bold text-white">
+                  <p key={index} className="font-bold break-all text-white sm:break-normal">
                     {line.text}
                   </p>
                 );
@@ -131,23 +126,21 @@ export function TerminalLoader({ onComplete }) {
               );
             })}
 
-            {/* Blinking Terminal Cursor */}
             {visibleLines < BOOT_SEQUENCE.length && (
-              <span className="mt-1 inline-block h-4 w-2 animate-pulse bg-white" />
+              <span className="mt-1 inline-block h-3.5 w-2 animate-pulse bg-white sm:h-4" />
             )}
           </div>
 
-          {/* Bottom Folder Opening Progress Bar */}
-          <div className="mt-6 border-t border-gray-800 pt-4">
-            <div className="flex items-center justify-between text-[11px] tracking-widest text-gray-400">
-              <span>
+          <div className="mt-5 border-t border-gray-800 pt-3.5 sm:mt-6 sm:pt-4">
+            <div className="flex items-center justify-between gap-2 text-[10px] tracking-wider text-gray-400 sm:text-[11px] sm:tracking-widest">
+              <span className="truncate">
                 {progress < 100
-                  ? "[OPENING_DIRECTORY: MY-PORTFOLIO...]"
-                  : "[ACCESS_GRANTED :: LAUNCHING_UI]"}
+                  ? "[OPENING: MY-PORTFOLIO...]"
+                  : "[ACCESS_GRANTED :: READY]"}
               </span>
-              <span className="font-bold text-white">{progress}%</span>
+              <span className="shrink-0 font-bold text-white">{progress}%</span>
             </div>
-            <p className="mt-2 overflow-hidden text-xs tracking-tighter text-gray-200 sm:text-sm">
+            <p className="mt-2 overflow-hidden text-xs tracking-tight text-gray-200 sm:text-sm">
               [{asciiBar}]
             </p>
           </div>

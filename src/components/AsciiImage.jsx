@@ -27,7 +27,6 @@ export function AsciiImage({ src, alt, className = "" }) {
       canvas.width = width;
       canvas.height = height;
 
-      // 1. Draw the image onto an offscreen canvas at the EXACT same pixel size & object-cover math as CSS
       const offscreen = document.createElement("canvas");
       offscreen.width = width;
       offscreen.height = height;
@@ -35,7 +34,7 @@ export function AsciiImage({ src, alt, className = "" }) {
 
       const scale = Math.max(
         width / img.naturalWidth,
-        height / img.naturalHeight,
+        height / img.naturalHeight
       );
       const drawW = img.naturalWidth * scale;
       const drawH = img.naturalHeight * scale;
@@ -45,12 +44,11 @@ export function AsciiImage({ src, alt, className = "" }) {
       offCtx.drawImage(img, offsetX, offsetY, drawW, drawH);
       const pixels = offCtx.getImageData(0, 0, width, height).data;
 
-      // 2. Sample characters directly from those exact pixel coordinates
       const ctx = canvas.getContext("2d");
       ctx.clearRect(0, 0, width, height);
 
-      const fontSize = 8;
-      const lineHeight = 8;
+      const fontSize = width < 300 ? 7 : 8;
+      const lineHeight = width < 300 ? 7 : 8;
       ctx.font = `bold ${fontSize}px monospace`;
       ctx.textBaseline = "top";
       const charWidth = ctx.measureText("M").width || fontSize * 0.6;
@@ -70,7 +68,7 @@ export function AsciiImage({ src, alt, className = "" }) {
 
           const brightness = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
           const charIndex = Math.floor(
-            (1 - brightness) * (ASCII_CHARS.length - 1),
+            (1 - brightness) * (ASCII_CHARS.length - 1)
           );
           const char = ASCII_CHARS[charIndex] || ".";
 
@@ -89,12 +87,30 @@ export function AsciiImage({ src, alt, className = "" }) {
     };
   }, [src]);
 
-  const handleMouseMove = (e) => {
+  const updatePointer = (clientX, clientY) => {
+    if (!containerRef.current) return;
     const rect = containerRef.current.getBoundingClientRect();
     setMousePos({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
+      x: clientX - rect.left,
+      y: clientY - rect.top,
     });
+  };
+
+  const handleMouseMove = (e) => {
+    updatePointer(e.clientX, e.clientY);
+  };
+
+  const handleTouchStart = (e) => {
+    setIsHovered(true);
+    if (e.touches[0]) {
+      updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+    }
+  };
+
+  const handleTouchMove = (e) => {
+    if (e.touches[0]) {
+      updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+    }
   };
 
   return (
@@ -103,17 +119,20 @@ export function AsciiImage({ src, alt, className = "" }) {
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onMouseMove={handleMouseMove}
-      className={`group relative aspect-square overflow-hidden select-none ${className}`}
+      onTouchStart={handleTouchStart}
+      onTouchMove={handleTouchMove}
+      onTouchEnd={() => setIsHovered(false)}
+      className={`group relative aspect-square touch-none overflow-hidden select-none ${className}`}
     >
       {/* Default ASCII Canvas Layer */}
       <canvas ref={canvasRef} className="block h-full w-full" />
 
-      {/* Circular Magnifying Glass Reveal Layer (100% Pixel-Matched) */}
+      {/* Circular Magnifying Glass Reveal Layer */}
       <div
         className="pointer-events-none absolute inset-0 transition-opacity duration-150"
         style={{
           opacity: isHovered ? 1 : 0,
-          clipPath: `circle(90px at ${mousePos.x}px ${mousePos.y}px)`,
+          clipPath: `circle(85px at ${mousePos.x}px ${mousePos.y}px)`,
         }}
       >
         <img
@@ -126,7 +145,7 @@ export function AsciiImage({ src, alt, className = "" }) {
       {/* Magnifying Glass Ring */}
       {isHovered && (
         <div
-          className="pointer-events-none absolute size-45 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white/80 shadow-[0_0_25px_rgba(255,255,255,0.35)]"
+          className="pointer-events-none absolute size-42.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white/80 shadow-lg"
           style={{ left: mousePos.x, top: mousePos.y }}
         />
       )}

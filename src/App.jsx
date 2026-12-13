@@ -32,16 +32,16 @@ function App() {
             backgroundSize: "16px 16px",
           }}
         />
-        <div className="absolute -top-32 left-1/2 h-screen w-180 -translate-x-1/2 bg-linear-to-b from-white/20 via-white/8 to-transparent blur-3xl" />
-        <div className="absolute top-0 left-1/2 h-160 w-52 -translate-x-1/2 bg-linear-to-b from-white/25 via-white/8 to-transparent blur-2xl" />
+        <div className="absolute -top-32 left-1/2 h-screen w-96 -translate-x-1/2 bg-linear-to-b from-white/20 via-white/8 to-transparent blur-3xl sm:w-180" />
+        <div className="absolute top-0 left-1/2 h-120 w-36 -translate-x-1/2 bg-linear-to-b from-white/25 via-white/8 to-transparent blur-2xl sm:h-160 sm:w-52" />
       </div>
 
       {/* CURSOR TRAIL EFFECT */}
       <CursorTrail />
 
-      {/* FLOATING FROSTED-GLASS ASCII NAVBAR */}
-      <nav className="fixed top-5 left-1/2 z-40 w-fit max-w-[94vw] -translate-x-1/2 rounded-2xl border border-white/15 bg-white/5 px-6 py-3 shadow-2xl backdrop-blur-2xl sm:px-12 sm:py-3.5">
-        <ul className="mx-auto flex flex-wrap items-center justify-center gap-4 font-mono text-xs font-bold tracking-widest text-gray-300 sm:gap-8 md:gap-10 md:text-sm">
+      {/* FLOATING FROSTED-GLASS ASCII NAVBAR (Single-Row Fit on Mobile) */}
+      <nav className="fixed top-4 left-1/2 z-40 w-max max-w-[95vw] -translate-x-1/2 rounded-2xl border border-white/15 bg-white/5 px-3.5 py-2.5 shadow-2xl backdrop-blur-2xl sm:top-5 sm:px-12 sm:py-3.5">
+        <ul className="mx-auto flex items-center justify-center gap-2.5 font-mono text-[10px] font-bold tracking-wider text-gray-300 sm:gap-8 sm:text-xs sm:tracking-widest md:gap-10 md:text-sm">
           <li>
             <a href="#Home" className="transition hover:text-white">
               [01_HOME]
@@ -66,72 +66,72 @@ function App() {
       </nav>
 
       {/* HERO SECTION */}
-      <header className="relative z-10 mx-auto flex max-w-7xl flex-col-reverse items-center justify-between gap-10 px-6 pt-32 pb-12 sm:px-10 md:pt-40 md:pb-16 lg:flex-row lg:gap-12 lg:px-16 xl:py-28">
-        <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
-          <div className="mb-4 rounded-lg border border-white/15 bg-white/4 px-3.5 py-1.5 font-mono text-xs tracking-widest text-gray-300 shadow-lg backdrop-blur-xl">
-            +---[ ROOT@JUMAWAN:~# ./INIT_PORTFOLIO.SH ]---+
+      <header className="relative z-10 mx-auto flex max-w-7xl flex-col-reverse items-center justify-between gap-8 px-4 pt-24 pb-10 sm:gap-10 sm:px-10 sm:pt-32 sm:pb-12 md:pt-40 md:pb-16 lg:flex-row lg:gap-12 lg:px-16 xl:py-28">
+        <div className="flex w-full flex-col items-center text-center lg:items-start lg:text-left">
+          <div className="mb-4 max-w-full rounded-lg border border-white/15 bg-white/4 px-3 py-1.5 font-mono text-[10px] tracking-wider text-gray-300 shadow-lg backdrop-blur-xl sm:px-3.5 sm:text-xs sm:tracking-widest">
+            +--[ ROOT@JUMAWAN:~# ./INIT.SH ]--+
           </div>
 
-          <h1 className="mt-1 font-mono text-2xl font-extrabold tracking-tight text-gray-100 sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl">
+          <h1 className="mt-1 font-mono text-xl leading-snug font-extrabold tracking-tight text-gray-100 sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl">
             <span className="text-gray-500">&gt; </span>
             <AsciiText text="HELLO, WORLD! I'M JAMES EZEKIEL JUMAWAN" />
           </h1>
 
-          <h2 className="mt-4 min-h-8 font-mono text-lg font-bold text-gray-400 sm:min-h-10 sm:text-xl md:text-2xl lg:text-3xl">
-            <span className="mr-2 text-gray-500">$ role --current:</span>
+          <h2 className="mt-3 min-h-7 font-mono text-sm font-bold text-gray-400 sm:mt-4 sm:min-h-10 sm:text-xl md:text-2xl lg:text-3xl">
+            <span className="mr-1.5 text-gray-500 sm:mr-2">$ role:</span>
             <TypingText />
-            <span className="ml-1 inline-block h-5 w-2.5 animate-pulse bg-white align-middle sm:h-6"></span>
+            <span className="ml-1 inline-block h-4 w-2 animate-pulse bg-white align-middle sm:h-6 sm:w-2.5"></span>
           </h2>
 
           {/* SOCIAL ICON BUTTONS */}
-          <SocialLinks className="mt-6 justify-center lg:justify-start" />
+          <SocialLinks className="mt-5 justify-center sm:mt-6 lg:justify-start" />
         </div>
 
-        {/* ENLARGED ASCII PORTRAIT WITH MAGNIFYING LENS */}
+        {/* RESPONSIVE ASCII PORTRAIT WITH TOUCH & HOVER MAGNIFYING LENS */}
         <AsciiImage
           src="/my-photo.png"
           alt="James Ezekiel Jumawan"
-          className="h-80 w-80 shrink-0 sm:h-104 sm:w-104 md:h-96 md:w-96 lg:h-120 lg:w-120 xl:h-140 xl:w-140"
+          className="h-64 w-64 shrink-0 sm:h-96 sm:w-96 md:h-96 md:w-96 lg:h-120 lg:w-120 xl:h-140 xl:w-140"
         />
       </header>
 
       {/* ASCII DIVIDER */}
-      <div className="relative z-10 mx-auto max-w-7xl overflow-hidden px-6 font-mono text-xs tracking-widest text-gray-700 select-none sm:px-10">
+      <div className="relative z-10 mx-auto max-w-7xl overflow-hidden px-4 font-mono text-[10px] tracking-widest text-gray-700 select-none sm:px-10 sm:text-xs">
         +==================================================================================================+
       </div>
 
       {/* ABOUT SECTION */}
       <section id="About" className="relative z-10 block h-auto w-full">
-        <div className="mx-auto flex max-w-7xl flex-col gap-6 px-6 py-12 sm:px-10 md:py-16">
+        <div className="mx-auto flex max-w-7xl flex-col gap-5 px-4 py-10 sm:gap-6 sm:px-10 sm:py-12 md:py-16">
           <div className="flex flex-col gap-1">
-            <span className="font-mono text-xs tracking-widest text-gray-500">
+            <span className="font-mono text-[11px] tracking-widest text-gray-500 sm:text-xs">
               // SECTION_01 :: BIOGRAPHY.TXT
             </span>
-            <h2 className="font-mono text-3xl font-extrabold tracking-tight text-gray-100 sm:text-5xl md:text-6xl">
+            <h2 className="font-mono text-2xl font-extrabold tracking-tight text-gray-100 sm:text-5xl md:text-6xl">
               <AsciiText text="[ ABOUT_ME ]" />
             </h2>
           </div>
 
-          <div className="mt-4 rounded-2xl border border-white/15 bg-white/4 p-6 font-mono shadow-2xl backdrop-blur-2xl sm:p-10">
-            <p className="text-xs tracking-widest text-gray-400">
+          <div className="mt-2 rounded-2xl border border-white/15 bg-white/4 p-5 font-mono shadow-2xl backdrop-blur-2xl sm:mt-4 sm:p-10">
+            <p className="text-[11px] tracking-widest text-gray-400 sm:text-xs">
               /* CAT /HOME/JAMES/README.MD */
             </p>
-            <p className="mt-4 text-lg leading-relaxed font-bold text-gray-200 sm:text-2xl md:text-3xl lg:text-4xl">
+            <p className="mt-4 text-base leading-relaxed font-bold text-gray-200 sm:text-2xl md:text-3xl lg:text-4xl">
               <span className="text-gray-500">&gt; </span>
               I&apos;m a{" "}
-              <span className="rounded border border-white/15 bg-white/10 px-2 py-0.5 text-white backdrop-blur-md">
+              <span className="rounded border border-white/15 bg-white/10 px-1.5 py-0.5 text-white backdrop-blur-md sm:px-2">
                 [Front-end]
               </span>{" "}
               developer that spends time building ideas into projects to bring them to life.
             </p>
-            <p className="mt-6 text-lg leading-relaxed font-bold text-gray-200 sm:text-2xl md:text-3xl lg:text-4xl">
+            <p className="mt-5 text-base leading-relaxed font-bold text-gray-200 sm:mt-6 sm:text-2xl md:text-3xl lg:text-4xl">
               <span className="text-gray-500">&gt; </span>
               I build{" "}
-              <span className="rounded border border-white/15 bg-white/10 px-2 py-0.5 text-white backdrop-blur-md">
+              <span className="rounded border border-white/15 bg-white/10 px-1.5 py-0.5 text-white backdrop-blur-md sm:px-2">
                 [Systems]
               </span>{" "}
               and{" "}
-              <span className="rounded border border-white/15 bg-white/10 px-2 py-0.5 text-white backdrop-blur-md">
+              <span className="rounded border border-white/15 bg-white/10 px-1.5 py-0.5 text-white backdrop-blur-md sm:px-2">
                 [Games]
               </span>{" "}
               as part of my creative process.
@@ -143,12 +143,12 @@ function App() {
       {/* PORTFOLIO SECTION */}
       <section
         id="Portfolio"
-        className="relative z-10 mx-auto mb-16 block h-auto w-full max-w-7xl px-6 py-12 sm:px-10 md:py-16"
+        className="relative z-10 mx-auto mb-12 block h-auto w-full max-w-7xl px-4 py-10 sm:mb-16 sm:px-10 sm:py-12 md:py-16"
       >
-        <p className="text-center font-mono text-xs tracking-widest text-gray-500">
+        <p className="text-center font-mono text-[11px] tracking-widest text-gray-500 sm:text-xs">
           // SECTION_02 :: LS -LA /WORK/ARCHIVES
         </p>
-        <h2 className="mt-2 text-center font-mono text-3xl font-extrabold tracking-tight text-gray-100 sm:text-5xl md:text-6xl">
+        <h2 className="mt-2 text-center font-mono text-2xl font-extrabold tracking-tight text-gray-100 sm:text-5xl md:text-6xl">
           <AsciiText text="[ PORTFOLIO_DIRECTORY ]" />
         </h2>
 
@@ -165,7 +165,7 @@ function App() {
 
         {/* PROJECTS GRID */}
         {activeTab === "projects" && (
-          <div className="mt-12 grid h-auto grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid h-auto grid-cols-1 gap-5 sm:mt-12 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
             <PortfolioCard
               image="/img-pos.png"
               tag="School_Project"
@@ -234,7 +234,7 @@ function App() {
 
         {/* ACHIEVEMENTS GRID */}
         {activeTab === "achievements" && (
-          <div className="mt-12 grid h-auto grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid h-auto grid-cols-1 gap-5 sm:mt-12 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
             <PortfolioCard
               image="/coding-foundations.png"
               tag="Cert"
@@ -291,7 +291,7 @@ function App() {
       </section>
 
       {/* CONTACT & LIVE WALL SECTION */}
-      <div className="relative z-10 clear-both block h-auto w-full pt-8">
+      <div className="relative z-10 clear-both block h-auto w-full pt-4 sm:pt-8">
         <ContactSection />
       </div>
 
