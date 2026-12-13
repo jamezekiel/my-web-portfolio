@@ -132,7 +132,7 @@ export function AsciiImage({ src, alt, className = "" }) {
         className="pointer-events-none absolute inset-0 transition-opacity duration-150"
         style={{
           opacity: isHovered ? 1 : 0,
-          clipPath: `circle(85px at ${mousePos.x}px ${mousePos.y}px)`,
+          clipPath: `circle(55px at ${mousePos.x}px ${mousePos.y}px)`,
         }}
       >
         <img
@@ -145,7 +145,7 @@ export function AsciiImage({ src, alt, className = "" }) {
       {/* Magnifying Glass Ring */}
       {isHovered && (
         <div
-          className="pointer-events-none absolute size-42.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white/80 shadow-lg"
+          className="pointer-events-none absolute size-28 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white/80 shadow-lg"
           style={{ left: mousePos.x, top: mousePos.y }}
         />
       )}

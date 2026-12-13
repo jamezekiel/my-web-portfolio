@@ -17,7 +17,7 @@ export function Footer() {
             href="#Home"
             className="text-lg font-extrabold tracking-wider text-white transition hover:text-gray-300 sm:text-xl"
           >
-            &gt; <AsciiText text="JAMES_EZEKIEL_JUMAWAN" />
+            &gt; <AsciiText text="JAMES EZEKIEL JUMAWAN" />
           </a>
           <p className="mt-2 text-xs text-gray-400">
             // © {new Date().getFullYear()} All rights reserved. Built with React + TailwindCSS.
@@ -28,22 +28,22 @@ export function Footer() {
           <ul className="flex flex-wrap items-center justify-center gap-4 text-xs font-bold tracking-wider text-gray-400 sm:gap-6">
             <li>
               <a href="#Home" className="transition hover:text-white">
-                [HOME]
+                HOME
               </a>
             </li>
             <li>
               <a href="#About" className="transition hover:text-white">
-                [ABOUT]
+                ABOUT
               </a>
             </li>
             <li>
               <a href="#Portfolio" className="transition hover:text-white">
-                [PORTFOLIO]
+                PORTFOLIO
               </a>
             </li>
             <li>
               <a href="#Contact" className="transition hover:text-white">
-                [CONTACT]
+                CONTACT
               </a>
             </li>
           </ul>
@@ -56,7 +56,7 @@ export function Footer() {
           aria-label="Back to top"
           className="cursor-pointer rounded-lg border border-white/20 bg-white/5 px-5 py-2.5 text-xs font-bold tracking-widest text-white backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-white hover:bg-white hover:text-black"
         >
-          [CD_TOP ^]
+          RETURN BACK {">"}
         </button>
       </div>
     </footer>

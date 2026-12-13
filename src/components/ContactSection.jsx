@@ -155,7 +155,7 @@ export function ContactSection() {
         // SECTION_03 :: ESTABLISH_CONNECTION
       </p>
       <h2 className="mt-2 text-center text-3xl font-extrabold tracking-tight text-gray-100 sm:text-5xl md:text-6xl">
-        <AsciiText text="[ CONTACT_&_FEED ]" />
+        <AsciiText text="CONTACT US" />
       </h2>
 
       <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-2">
@@ -163,7 +163,7 @@ export function ContactSection() {
         <div className="flex flex-col justify-between rounded-2xl border border-white/15 bg-white/4 p-5 shadow-2xl backdrop-blur-2xl sm:p-8">
           <div>
             <h3 className="text-xl font-bold text-white sm:text-2xl">
-              &gt; SEND_A_MESSAGE
+              &gt; LEAVE A MESSAGE
             </h3>
             <p className="mt-2 text-xs leading-relaxed text-gray-400 sm:text-sm">
               // Have a project idea or want to collaborate? Transmit a direct message below.
@@ -218,12 +218,12 @@ export function ContactSection() {
         <div className="flex flex-col rounded-2xl border border-white/15 bg-white/4 p-5 shadow-2xl backdrop-blur-2xl sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="text-xl font-bold text-white sm:text-2xl">
-              &gt; LIVE_COMMENTS
+              &gt; COMMENTS
             </h3>
             <div className="flex flex-wrap items-center gap-2">
               <span className="flex items-center gap-2 rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-gray-200 backdrop-blur-md">
                 <span className="size-2 animate-pulse rounded-full bg-green-400"></span>
-                [{visibleComments.length}_LOGS]
+                {visibleComments.length} COMMENTS
               </span>
 
               <AdminControls isAdmin={isAdmin} setIsAdmin={setIsAdmin} />

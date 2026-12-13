@@ -46,13 +46,13 @@ export function PortfolioCard({ image, images, tag, title, description }) {
 
           {tag && (
             <span className="absolute top-2.5 left-2.5 rounded-md border border-white/20 bg-black/60 px-2 py-0.5 text-[10px] font-bold tracking-wider text-white uppercase backdrop-blur-xl sm:top-3 sm:left-3 sm:px-2.5 sm:py-1 sm:text-xs">
-              [{tag}]
+              {tag}
             </span>
           )}
 
           {hasMultiple && (
             <span className="absolute right-2.5 bottom-2.5 rounded-md border border-white/20 bg-black/60 px-2 py-0.5 text-[10px] text-gray-200 backdrop-blur-xl sm:right-3 sm:bottom-3 sm:px-2.5 sm:text-xs">
-              [01/{String(slideList.length).padStart(2, "0")}]
+              01/{String(slideList.length).padStart(2, "0")}
             </span>
           )}
         </div>
@@ -66,7 +66,7 @@ export function PortfolioCard({ image, images, tag, title, description }) {
             {description || slideList[0].description}
           </p>
           <span className="mt-auto pt-2 text-[11px] tracking-widest text-gray-400 transition group-hover:text-white sm:text-xs">
-            [CLICK_TO_INSPECT -&gt;]
+            CLICK_TO_INSPECT -&gt;
           </span>
         </div>
       </div>
@@ -87,7 +87,7 @@ export function PortfolioCard({ image, images, tag, title, description }) {
                 aria-label="Close modal"
                 className="absolute top-3 right-3 z-20 flex cursor-pointer items-center justify-center rounded-lg border border-white/20 bg-black/80 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur-xl transition hover:bg-white hover:text-black sm:top-4 sm:right-4 sm:px-3 sm:py-1.5 sm:text-xs"
               >
-                [X_CLOSE]
+                CLOSE
               </button>
 
               <div className="relative aspect-video w-full overflow-hidden border-b border-white/10 bg-black/50">
@@ -144,7 +144,7 @@ export function PortfolioCard({ image, images, tag, title, description }) {
                     </h3>
                     {tag && (
                       <span className="rounded border border-white/15 bg-white/10 px-2 py-0.5 text-[11px] font-semibold tracking-wider text-gray-200 uppercase sm:px-2.5 sm:py-1 sm:text-xs">
-                        [{tag}]
+                        {tag}
                       </span>
                     )}
                   </div>

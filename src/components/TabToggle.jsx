@@ -11,7 +11,7 @@ export function TabToggle({ tabs, activeTab, onChange }) {
               : "text-gray-300 hover:bg-white/10 hover:text-white"
           }`}
         >
-          [{tab.label}]
+          {tab.label}
         </button>
       ))}
     </div>

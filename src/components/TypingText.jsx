@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 
 const TITLE_WORDS = [
-  "FRONT-END_DEVELOPER",
-  "REACT_&_NODE.JS",
-  "TAILWINDCSS_ENGINEER",
-  "SYSTEMS_&_GAME_DEV",
+  "FRONT-END DEVELOPER",
+  "REACT & NODE.JS",
+  "TAILWINDCSS",
+  "SOFTWARE DEVELOPER",
 ];
 
 const GLYPHS = "@#$%&*+=-:/\\|<>[]01";

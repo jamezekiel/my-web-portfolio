@@ -44,22 +44,22 @@ function App() {
         <ul className="mx-auto flex items-center justify-center gap-2.5 font-mono text-[10px] font-bold tracking-wider text-gray-300 sm:gap-8 sm:text-xs sm:tracking-widest md:gap-10 md:text-sm">
           <li>
             <a href="#Home" className="transition hover:text-white">
-              [01_HOME]
+              HOME
             </a>
           </li>
           <li>
             <a href="#About" className="transition hover:text-white">
-              [02_ABOUT]
+              ABOUT
             </a>
           </li>
           <li>
             <a href="#Portfolio" className="transition hover:text-white">
-              [03_PORTFOLIO]
+              PORTFOLIO
             </a>
           </li>
           <li>
             <a href="#Contact" className="transition hover:text-white">
-              [04_CONTACT]
+              CONTACT
             </a>
           </li>
         </ul>
@@ -69,7 +69,7 @@ function App() {
       <header className="relative z-10 mx-auto flex max-w-7xl flex-col-reverse items-center justify-between gap-8 px-4 pt-24 pb-10 sm:gap-10 sm:px-10 sm:pt-32 sm:pb-12 md:pt-40 md:pb-16 lg:flex-row lg:gap-12 lg:px-16 xl:py-28">
         <div className="flex w-full flex-col items-center text-center lg:items-start lg:text-left">
           <div className="mb-4 max-w-full rounded-lg border border-white/15 bg-white/4 px-3 py-1.5 font-mono text-[10px] tracking-wider text-gray-300 shadow-lg backdrop-blur-xl sm:px-3.5 sm:text-xs sm:tracking-widest">
-            +--[ ROOT@JUMAWAN:~# ./INIT.SH ]--+
+            &gt; ROOT@PORTFOLIO:~# ./INIT.SH
           </div>
 
           <h1 className="mt-1 font-mono text-xl leading-snug font-extrabold tracking-tight text-gray-100 sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl">
@@ -95,32 +95,27 @@ function App() {
         />
       </header>
 
-      {/* ASCII DIVIDER */}
-      <div className="relative z-10 mx-auto max-w-7xl overflow-hidden px-4 font-mono text-[10px] tracking-widest text-gray-700 select-none sm:px-10 sm:text-xs">
-        +==================================================================================================+
-      </div>
-
       {/* ABOUT SECTION */}
       <section id="About" className="relative z-10 block h-auto w-full">
         <div className="mx-auto flex max-w-7xl flex-col gap-5 px-4 py-10 sm:gap-6 sm:px-10 sm:py-12 md:py-16">
           <div className="flex flex-col gap-1">
             <span className="font-mono text-[11px] tracking-widest text-gray-500 sm:text-xs">
-              // SECTION_01 :: BIOGRAPHY.TXT
+              // SECTION_01 :: ABOUT_ME.TXT
             </span>
             <h2 className="font-mono text-2xl font-extrabold tracking-tight text-gray-100 sm:text-5xl md:text-6xl">
-              <AsciiText text="[ ABOUT_ME ]" />
+              <AsciiText text="ABOUT ME" />
             </h2>
           </div>
 
           <div className="mt-2 rounded-2xl border border-white/15 bg-white/4 p-5 font-mono shadow-2xl backdrop-blur-2xl sm:mt-4 sm:p-10">
             <p className="text-[11px] tracking-widest text-gray-400 sm:text-xs">
-              /* CAT /HOME/JAMES/README.MD */
+              /ABOUT/README.MD
             </p>
             <p className="mt-4 text-base leading-relaxed font-bold text-gray-200 sm:text-2xl md:text-3xl lg:text-4xl">
               <span className="text-gray-500">&gt; </span>
               I&apos;m a{" "}
               <span className="rounded border border-white/15 bg-white/10 px-1.5 py-0.5 text-white backdrop-blur-md sm:px-2">
-                [Front-end]
+                Front-end
               </span>{" "}
               developer that spends time building ideas into projects to bring them to life.
             </p>
@@ -128,11 +123,11 @@ function App() {
               <span className="text-gray-500">&gt; </span>
               I build{" "}
               <span className="rounded border border-white/15 bg-white/10 px-1.5 py-0.5 text-white backdrop-blur-md sm:px-2">
-                [Systems]
+                Systems
               </span>{" "}
               and{" "}
               <span className="rounded border border-white/15 bg-white/10 px-1.5 py-0.5 text-white backdrop-blur-md sm:px-2">
-                [Games]
+                Games
               </span>{" "}
               as part of my creative process.
             </p>
@@ -146,10 +141,10 @@ function App() {
         className="relative z-10 mx-auto mb-12 block h-auto w-full max-w-7xl px-4 py-10 sm:mb-16 sm:px-10 sm:py-12 md:py-16"
       >
         <p className="text-center font-mono text-[11px] tracking-widest text-gray-500 sm:text-xs">
-          // SECTION_02 :: LS -LA /WORK/ARCHIVES
+          // SECTION_02 :: /WORK/ARCHIVES
         </p>
         <h2 className="mt-2 text-center font-mono text-2xl font-extrabold tracking-tight text-gray-100 sm:text-5xl md:text-6xl">
-          <AsciiText text="[ PORTFOLIO_DIRECTORY ]" />
+          <AsciiText text="PORTFOLIO DIRECTORY" />
         </h2>
 
         {/* PROJECTS, ACHIEVEMENTS & TECH STACK TOGGLE */}
@@ -159,7 +154,7 @@ function App() {
           tabs={[
             { id: "projects", label: "PROJECTS" },
             { id: "achievements", label: "ACHIEVEMENTS" },
-            { id: "techstack", label: "TECH_STACK" },
+            { id: "techstack", label: "TECH STACK" },
           ]}
         />
 
@@ -237,49 +232,49 @@ function App() {
           <div className="mt-8 grid h-auto grid-cols-1 gap-5 sm:mt-12 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
             <PortfolioCard
               image="/coding-foundations.png"
-              tag="Cert"
+              tag="Certificate"
               title="Coding Foundations"
               description="Obtained the 'Coding Foundations' course — September 12, 2024."
             />
 
             <PortfolioCard
               image="/front-end.png"
-              tag="Cert"
+              tag="Certificate"
               title="Front-end for Beginners"
               description="Obtained the 'Front-end for Beginners' course — September 11, 2024."
             />
 
             <PortfolioCard
               image="/web-devt.png"
-              tag="Cert"
+              tag="Certificate"
               title="Web Development"
               description="Obtained the 'Web Development' course — August 29, 2024."
             />
 
             <PortfolioCard
               image="/intro-to-html.png"
-              tag="Cert"
+              tag="Certificate"
               title="Introduction to HTML"
               description="Obtained the 'Introduction to HTML' course — September 01, 2024."
             />
 
             <PortfolioCard
               image="/intro-to-css.png"
-              tag="Cert"
+              tag="Certificate"
               title="Introduction to CSS"
               description="Obtained the 'Introduction to CSS' course — September 03, 2024."
             />
 
             <PortfolioCard
               image="/intro-to-js.png"
-              tag="Cert"
+              tag="Certificate"
               title="Introduction to JavaScript"
               description="Obtained the 'Introduction to JavaScript' course — September 01, 2024."
             />
 
             <PortfolioCard
               image="/js-inter.png"
-              tag="Cert"
+              tag="Certificate"
               title="JavaScript Intermediate"
               description="Obtained the 'JavaScript Intermediate' course — September 04, 2024."
             />
