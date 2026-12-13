@@ -15,7 +15,7 @@ export function TerminalLoader({ onComplete }) {
   useEffect(() => {
     const startDelay = setTimeout(() => {
       setHasStarted(true);
-    }, 3000);
+    }, 2000);
 
     return () => clearTimeout(startDelay);
   }, []);
@@ -61,11 +61,11 @@ export function TerminalLoader({ onComplete }) {
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex items-center justify-center bg-[#050505] p-6 font-mono text-green-400 transition-opacity duration-500 ${
+      className={`fixed inset-0 z-50 flex bg-[#050505] p-6 font-mono text-green-400 transition-opacity duration-500 ${
         isExiting ? "pointer-events-none opacity-0" : "opacity-100"
       }`}
     >
-      <div className="w-full max-w-md space-y-2 text-base sm:text-xl">
+      <div className="w-full max-w-2xl space-y-4 text-2xl sm:text-6xl">
         {/* Initial blinking green prompt during the 3s opening delay */}
         {!hasStarted && (
           <p className="tracking-wide">
