@@ -24,6 +24,21 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Hide scrollbar across the entire website while keeping scroll functional */
+html,
+body,
+* {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, and Opera */
+}
+
+
 
 /**
   -content means entire group or parent container [nav]
