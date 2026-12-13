@@ -6,21 +6,38 @@ const COMMANDS = [
 ];
 
 export function TerminalLoader({ onComplete }) {
+  const [hasStarted, setHasStarted] = useState(false);
   const [lineIndex, setLineIndex] = useState(0);
   const [charIndex, setCharIndex] = useState(0);
   const [isExiting, setIsExiting] = useState(false);
 
+  // 1. Wait 3 seconds after page reload before starting the typing animation
   useEffect(() => {
-    // Finish after all commands have been typed
-    if (lineIndex >= COMMANDS.length) {
-      const exitTimer = setTimeout(() => {
-        setIsExiting(true);
-        setTimeout(() => {
-          onComplete?.();
-        }, 400);
-      }, 450);
+    const startDelay = setTimeout(() => {
+      setHasStarted(true);
+    }, 3000);
 
-      return () => clearTimeout(exitTimer);
+    return () => clearTimeout(startDelay);
+  }, []);
+
+  // 2. Type commands and wait 3 seconds before closing into the portfolio
+  useEffect(() => {
+    if (!hasStarted) return;
+
+    // Wait 3 seconds after all commands finish typing, then fade out
+    if (lineIndex >= COMMANDS.length) {
+      let fadeTimer;
+      const closeDelay = setTimeout(() => {
+        setIsExiting(true);
+        fadeTimer = setTimeout(() => {
+          onComplete?.();
+        }, 500);
+      }, 3000);
+
+      return () => {
+        clearTimeout(closeDelay);
+        clearTimeout(fadeTimer);
+      };
     }
 
     const currentCmd = COMMANDS[lineIndex];
@@ -37,10 +54,10 @@ export function TerminalLoader({ onComplete }) {
     const nextLineTimer = setTimeout(() => {
       setLineIndex((prev) => prev + 1);
       setCharIndex(0);
-    }, 300);
+    }, 350);
 
     return () => clearTimeout(nextLineTimer);
-  }, [lineIndex, charIndex, onComplete]);
+  }, [hasStarted, lineIndex, charIndex, onComplete]);
 
   return (
     <div
@@ -49,25 +66,35 @@ export function TerminalLoader({ onComplete }) {
       }`}
     >
       <div className="w-full max-w-md space-y-2 text-base sm:text-xl">
-        {/* Completed lines */}
-        {COMMANDS.slice(0, lineIndex).map((cmd, idx) => (
-          <p key={idx} className="tracking-wide">
-            {cmd}
+        {/* Initial blinking green prompt during the 3s opening delay */}
+        {!hasStarted && (
+          <p className="tracking-wide">
+            &gt;
+            <span className="ml-2 inline-block h-5 w-2.5 animate-pulse bg-green-400 align-middle" />
           </p>
-        ))}
+        )}
 
-        {/* Currently typing line + blinking green block cursor */}
-        {lineIndex < COMMANDS.length && (
+        {/* Completed command lines */}
+        {hasStarted &&
+          COMMANDS.slice(0, lineIndex).map((cmd, idx) => (
+            <p key={idx} className="tracking-wide">
+              {cmd}
+            </p>
+          ))}
+
+        {/* Currently typing command line + blinking green block cursor */}
+        {hasStarted && lineIndex < COMMANDS.length && (
           <p className="tracking-wide">
             {COMMANDS[lineIndex].slice(0, charIndex)}
             <span className="ml-1 inline-block h-5 w-2.5 animate-pulse bg-green-400 align-middle" />
           </p>
         )}
 
-        {/* Brief confirmation message right before opening */}
-        {lineIndex >= COMMANDS.length && (
+        {/* Status message shown during the 3s closing delay */}
+        {hasStarted && lineIndex >= COMMANDS.length && (
           <p className="pt-1 text-sm text-green-500/80 sm:text-base">
-            Opening workspace...
+            Opening workspace
+            <span className="ml-1.5 inline-block h-4 w-2 animate-pulse bg-green-400 align-middle" />
           </p>
         )}
       </div>
