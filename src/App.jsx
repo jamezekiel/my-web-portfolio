@@ -10,6 +10,7 @@ import { CursorTrail } from "./components/CursorTrail.jsx";
 import { AsciiImage } from "./components/AsciiImage.jsx";
 import { AsciiText } from "./components/AsciiText.jsx";
 import { TerminalLoader } from "./components/TerminalLoader.jsx";
+import { Education } from "./components/Education.jsx";
 
 function App() {
   const [activeTab, setActiveTab] = useState("projects");
@@ -72,7 +73,7 @@ function App() {
             &gt; ROOT@PORTFOLIO:~# ./INIT.SH
           </div>
 
-          <h1 className="mt-1 font-mono text-xl leading-snug font-extrabold tracking-tight text-gray-100 sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl">
+          <h1 className="mt-1 font-mono text-3xl leading-snug font-extrabold tracking-tight text-gray-100 sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl">
             <span className="text-gray-500">&gt; </span>
             <AsciiText text="HELLO, WORLD! I'M JAMES EZEKIEL JUMAWAN" />
           </h1>
@@ -147,46 +148,38 @@ function App() {
           <AsciiText text="PORTFOLIO DIRECTORY" />
         </h2>
 
-        {/* PROJECTS, ACHIEVEMENTS & TECH STACK TOGGLE */}
+                {/* PROJECTS, ACHIEVEMENTS, EDUCATION & TECH STACK TOGGLE */}
         <TabToggle
           activeTab={activeTab}
           onChange={setActiveTab}
           tabs={[
             { id: "projects", label: "PROJECTS" },
             { id: "achievements", label: "ACHIEVEMENTS" },
+            { id: "education", label: "EDUCATION" },
             { id: "techstack", label: "TECH STACK" },
           ]}
         />
+
+        {/* ... keep your existing projects and achievements blocks ... */}
+
+        {/* EDUCATION LIST */}
+        {activeTab === "education" && <Education />}
 
         {/* PROJECTS GRID */}
         {activeTab === "projects" && (
           <div className="mt-8 grid h-auto grid-cols-1 gap-5 sm:mt-12 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
             <PortfolioCard
               image="/img-pos.png"
-              tag="School_Project"
+              tag="School Project"
               title="Project Management System"
               description="Project Management System is a school-based project using HTML5, CSS3, JavaScript (Back-end library, JS Modules). This project serves as the last activity in my school-year in Senior High School, it includes back-end library where we must create our own modules to function the website, Me and my partner developed this project in just 3-Days."
             />
 
             <PortfolioCard
               image="/web-custom.png"
-              tag="Side_Project"
+              tag="Side Project"
               title="Custom Web Development Project"
               description="A web development project focused on exploring and implementing web architecture solutions, applying modern development practices, and building functional, structured, and maintainable web applications."
-            />
-
-            <PortfolioCard
-              image="/utls-first-game.avif"
-              tag="Game"
-              title="First Game Project"
-              description="`Until the Last Sunset` is my first game development project, a slice-of-life visual novel focused on everyday experiences, storytelling, and the little moments that make life meaningful. Currently in Beta 0.1."
-            />
-
-            <PortfolioCard
-              image="/godot-first-prot.avif"
-              tag="Game"
-              title="First Game Prototype"
-              description="A simple 2D platformer prototype developed using Godot Engine. This project serves as an introduction to game development, focusing on scene creation, sprites, environments, and basic platformer mechanics."
             />
 
             <PortfolioCard

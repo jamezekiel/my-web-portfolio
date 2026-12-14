@@ -26,6 +26,20 @@ const TECH_ITEMS = [
       </svg>
     ),
   },
+    {
+    name: "REACT NATIVE",
+    category: "Mobile Framework",
+    glow: "hover:border-sky-400/60 hover:shadow-[0_0_25px_rgba(56,189,248,0.18)]",
+    svg: (
+      <svg viewBox="0 0 24 24" className="size-10 shrink-0 text-[#38BDF8]" fill="none">
+        <rect x="6.5" y="2" width="11" height="20" rx="2.2" stroke="currentColor" strokeWidth="1.5" />
+        <circle cx="12" cy="12" r="1.4" fill="currentColor" />
+        <ellipse cx="12" cy="12" rx="4.2" ry="1.8" stroke="currentColor" strokeWidth="1.1" />
+        <ellipse cx="12" cy="12" rx="4.2" ry="1.8" transform="rotate(60 12 12)" stroke="currentColor" strokeWidth="1.1" />
+        <ellipse cx="12" cy="12" rx="4.2" ry="1.8" transform="rotate(120 12 12)" stroke="currentColor" strokeWidth="1.1" />
+      </svg>
+    ),
+  },
   {
     name: "TAILWINDCSS",
     category: "CSS Framework",
@@ -81,19 +95,29 @@ const TECH_ITEMS = [
       </svg>
     ),
   },
-  {
+    {
     name: "PYTHON",
     category: "Language",
     glow: "hover:border-blue-400/60 hover:shadow-[0_0_25px_rgba(96,165,250,0.18)]",
     svg: (
-      <svg viewBox="0 0 24 24" className="size-10 shrink-0" fill="none">
+      <svg viewBox="0 0 128 128" className="size-10 shrink-0" fill="none">
+        <defs>
+          <linearGradient id="pyBlue" x1="12" y1="12" x2="78" y2="78" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#387EB8" />
+            <stop offset="100%" stopColor="#366994" />
+          </linearGradient>
+          <linearGradient id="pyYellow" x1="50" y1="50" x2="116" y2="116" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#FFE052" />
+            <stop offset="100%" stopColor="#FFC331" />
+          </linearGradient>
+        </defs>
         <path
-          d="M11.9 2C8.2 2 8.5 3.6 8.5 3.6v1.7h3.5v.5H7.1S4.7 5.5 4.7 9.2s2.1 3.6 2.1 3.6h1.2v-1.7s-.1-2.1 2.1-2.1h3.5s2 0 2-1.9V4.2S15.9 2 11.9 2Zm-1.9 1.3c.4 0 .7.3.7.7s-.3.7-.7.7-.7-.3-.7-.7.3-.7.7-.7Z"
-          fill="#3776AB"
+          d="M63.4 9.5c-27.7 0-26 12-26 12v12.5h26.5v3.7H27s-17.8-2-17.8 25.9 15.5 26.9 15.5 26.9h9.3V77.5s-.5-15.5 15.3-15.5h26.3s14.8.2 14.8-14.3V24.1S92.6 9.5 63.4 9.5Zm-14.6 8.4c2.6 0 4.8 2.1 4.8 4.8s-2.1 4.8-4.8 4.8-4.8-2.1-4.8-4.8 2.1-4.8 4.8-4.8Z"
+          fill="url(#pyBlue)"
         />
         <path
-          d="M12.1 22c3.7 0 3.4-1.6 3.4-1.6v-1.7H12v-.5h4.9s2.4.3 2.4-3.4-2.1-3.6-2.1-3.6H16v1.7s.1 2.1-2.1 2.1h-3.5s-2 0-2 1.9v2.9S8.1 22 12.1 22Zm1.9-1.3c-.4 0-.7-.3-.7-.7s.3-.7.7-.7.7.3.7.7-.3.7-.7.7Z"
-          fill="#FFD43B"
+          d="M64.6 118.5c27.7 0 26-12 26-12V94H64.1v-3.7H101s17.8 2 17.8-25.9-15.5-26.9-15.5-26.9H94v13s.5 15.5-15.3 15.5H52.4s-14.8-.2-14.8 14.3v23.6s-2.2 14.6 27 14.6Zm14.6-8.4c-2.6 0-4.8-2.1-4.8-4.8s2.1-4.8 4.8-4.8 4.8 2.1 4.8 4.8-2.1 4.8-4.8 4.8Z"
+          fill="url(#pyYellow)"
         />
       </svg>
     ),

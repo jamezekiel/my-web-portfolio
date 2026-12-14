@@ -177,7 +177,7 @@ export function ContactSection() {
                 type="text"
                 name="name"
                 required
-                placeholder="> ENTER_NAME..."
+                placeholder="> NAME..."
                 className="w-full min-w-0 rounded-xl border border-white/15 bg-white/4 px-4 py-3 text-sm text-white placeholder-gray-500 backdrop-blur-md outline-none transition focus:border-white/50 focus:bg-white/7"
               />
 
@@ -185,7 +185,7 @@ export function ContactSection() {
                 type="email"
                 name="email"
                 required
-                placeholder="> ENTER_EMAIL..."
+                placeholder="> EMAIL..."
                 className="w-full min-w-0 rounded-xl border border-white/15 bg-white/4 px-4 py-3 text-sm text-white placeholder-gray-500 backdrop-blur-md outline-none transition focus:border-white/50 focus:bg-white/7"
               />
 
@@ -193,7 +193,7 @@ export function ContactSection() {
                 name="message"
                 rows="5"
                 required
-                placeholder="> WRITE_PAYLOAD..."
+                placeholder="> MESSAGE..."
                 className="w-full min-w-0 resize-none rounded-xl border border-white/15 bg-white/4 px-4 py-3 text-sm text-white placeholder-gray-500 backdrop-blur-md outline-none transition focus:border-white/50 focus:bg-white/7"
               ></textarea>
 
@@ -202,7 +202,7 @@ export function ContactSection() {
                 disabled={isSending}
                 className="mt-2 w-full cursor-pointer rounded-xl bg-white px-6 py-3 text-sm font-bold tracking-widest text-black shadow-lg transition active:scale-95 hover:bg-gray-200 disabled:opacity-50"
               >
-                {isSending ? "[TRANSMITTING...]" : "[EXECUTE_SEND]"}
+                {isSending ? "[TRANSMITTING...]" : "SEND"}
               </button>
 
               {formStatus && (
@@ -241,7 +241,7 @@ export function ContactSection() {
               maxLength={30}
               value={viewerName}
               onChange={(e) => setViewerName(e.target.value)}
-              placeholder="> USER_ALIAS..."
+              placeholder="> NAME..."
               className="w-full min-w-0 rounded-xl border border-white/15 bg-white/4 px-4 py-2.5 text-sm text-white placeholder-gray-500 backdrop-blur-md outline-none transition focus:border-white/50 focus:bg-white/7"
             />
 
@@ -252,7 +252,7 @@ export function ContactSection() {
                 maxLength={200}
                 value={commentText}
                 onChange={(e) => setCommentText(e.target.value)}
-                placeholder="> APPEND_COMMENT..."
+                placeholder="> COMMENT..."
                 className="w-full min-w-0 flex-1 rounded-xl border border-white/15 bg-white/4 px-4 py-2.5 text-sm text-white placeholder-gray-500 backdrop-blur-md outline-none transition focus:border-white/50 focus:bg-white/7"
               />
               <button
@@ -260,7 +260,7 @@ export function ContactSection() {
                 disabled={isPosting}
                 className="w-full shrink-0 cursor-pointer rounded-xl bg-white px-5 py-2.5 text-xs font-bold tracking-wider text-black shadow-lg transition active:scale-95 hover:bg-gray-200 disabled:opacity-50 sm:w-auto"
               >
-                {isPosting ? "[...]" : "[POST]"}
+                {isPosting ? "[...]" : "POST"}
               </button>
             </div>
           </form>

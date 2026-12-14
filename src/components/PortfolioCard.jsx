@@ -52,7 +52,7 @@ export function PortfolioCard({ image, images, tag, title, description }) {
 
           {hasMultiple && (
             <span className="absolute right-2.5 bottom-2.5 rounded-md border border-white/20 bg-black/60 px-2 py-0.5 text-[10px] text-gray-200 backdrop-blur-xl sm:right-3 sm:bottom-3 sm:px-2.5 sm:text-xs">
-              01/{String(slideList.length).padStart(2, "0")}
+              1/{String(slideList.length).padStart(2, "")}
             </span>
           )}
         </div>
@@ -66,7 +66,7 @@ export function PortfolioCard({ image, images, tag, title, description }) {
             {description || slideList[0].description}
           </p>
           <span className="mt-auto pt-2 text-[11px] tracking-widest text-gray-400 transition group-hover:text-white sm:text-xs">
-            CLICK_TO_INSPECT -&gt;
+            CLICK TO INSPECT -&gt;
           </span>
         </div>
       </div>
@@ -151,7 +151,7 @@ export function PortfolioCard({ image, images, tag, title, description }) {
 
                   {hasMultiple && (
                     <span className="shrink-0 text-[11px] font-semibold text-gray-400 sm:text-xs">
-                      [SLIDE_{currentIndex + 1}/{slideList.length}]
+                      {currentIndex + 1}/{slideList.length}
                     </span>
                   )}
                 </div>
