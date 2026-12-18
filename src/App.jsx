@@ -281,11 +281,6 @@ function App() {
         <Footer />
       </div>
 
-            {/* FOOTER */}
-      <div className="relative z-10 block h-auto w-full">
-        <Footer />
-      </div>
-
       {/* FLOATING BOTTOM-RIGHT SPOTIFY PLAYLIST WIDGET */}
       <SpotifyWidget />
     </div>
