@@ -12,6 +12,7 @@ import { AsciiText } from "./components/AsciiText.jsx";
 import { TerminalLoader } from "./components/TerminalLoader.jsx";
 import { Education } from "./components/Education.jsx";
 import { Certificate } from "./components/Certificate.jsx";
+import { SpotifyWidget } from "./components/SpotifyWidget.jsx";
 
 function App() {
   const [activeTab, setActiveTab] = useState("projects");
@@ -279,6 +280,14 @@ function App() {
       <div className="relative z-10 block h-auto w-full">
         <Footer />
       </div>
+
+            {/* FOOTER */}
+      <div className="relative z-10 block h-auto w-full">
+        <Footer />
+      </div>
+
+      {/* FLOATING BOTTOM-RIGHT SPOTIFY PLAYLIST WIDGET */}
+      <SpotifyWidget />
     </div>
   );
 }

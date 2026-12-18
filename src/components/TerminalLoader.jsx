@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 
 const COMMANDS = [
   '>_ Terminal',
-  '// ls',
   '// cd "/My Portfolio"',
   "// code .",
 ];
