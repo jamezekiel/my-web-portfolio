@@ -1,6 +1,6 @@
 export function TabToggle({ tabs, activeTab, onChange }) {
   return (
-    <div className="mx-auto mt-6 flex w-fit max-w-full flex-wrap items-center justify-center gap-1.5 rounded-2xl border border-white/15 bg-white/4 p-1.5 font-mono shadow-xl backdrop-blur-2xl sm:mt-8 sm:gap-2 sm:p-2">
+    <div className="mx-auto mt-6 flex w-fit max-w-full flex-wrap items-center justify-center gap-1.5 rounded-2xl border border-white/15 bg-white/4 p-1.5 font-[Aldrich] shadow-xl backdrop-blur-2xl sm:mt-8 sm:gap-2 sm:p-2">
       {tabs.map((tab) => (
         <button
           key={tab.id}

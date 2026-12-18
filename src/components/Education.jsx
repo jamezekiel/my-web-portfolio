@@ -2,6 +2,15 @@ import { useState } from "react";
 
 const EDUCATION_ITEMS = [
   {
+    school: "Universidad De Manila",
+    program: "CCS-BSIT",
+    year: "2026",
+    status: "TERTIARY",
+    image: "/udm-logo.png",
+    initials: "UDM",
+    glow: "hover:border-blue-400/60 hover:shadow-[0_0_25px_rgba(59,130,246,0.18)]",
+  },
+  {
     school: "National University",
     program: "BSIT-MAA",
     year: "2025",
@@ -43,7 +52,7 @@ function SchoolPicture({ src, alt, initials }) {
           className="h-full w-full object-fill transition-transform duration-300 group-hover:scale-105"
         />
       ) : (
-        <span className="font-mono text-sm font-extrabold tracking-widest text-gray-300 sm:text-base">
+        <span className="font-[Aldrich] text-sm font-extrabold tracking-widest text-gray-300 sm:text-base">
           {initials}
         </span>
       )}
@@ -53,7 +62,7 @@ function SchoolPicture({ src, alt, initials }) {
 
 export function Education() {
   return (
-    <div className="mt-8 flex flex-col gap-5 font-mono sm:mt-12 sm:gap-6">
+    <div className="mt-8 flex flex-col gap-5 font-[Aldrich] sm:mt-12 sm:gap-6">
       {EDUCATION_ITEMS.map((edu, index) => (
         <div
           key={edu.school}
@@ -69,16 +78,13 @@ export function Education() {
 
             <div className="flex flex-col gap-1">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs tracking-widest text-gray-500">
-                  // 0{index + 1}
-                </span>
                 <span className="rounded-md border border-white/15 bg-white/10 px-2.5 py-0.5 text-[10px] font-bold tracking-widest text-gray-200 uppercase sm:text-xs">
                   {edu.status}
                 </span>
               </div>
 
               <h3 className="mt-0.5 text-lg font-bold text-white sm:text-2xl">
-                <span className="text-gray-400">&gt; </span>
+                <span className="text-gray-400"></span>
                 {edu.school}
               </h3>
 

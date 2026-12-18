@@ -11,6 +11,7 @@ import { AsciiImage } from "./components/AsciiImage.jsx";
 import { AsciiText } from "./components/AsciiText.jsx";
 import { TerminalLoader } from "./components/TerminalLoader.jsx";
 import { Education } from "./components/Education.jsx";
+import { Certificate } from "./components/Certificate.jsx";
 
 function App() {
   const [activeTab, setActiveTab] = useState("projects");
@@ -19,7 +20,7 @@ function App() {
   return (
     <div
       id="Home"
-      className="relative min-h-screen overflow-x-hidden bg-[#050505] font-mono text-gray-200 selection:bg-white selection:text-black"
+      className="relative min-h-screen overflow-x-hidden bg-[#050505] font-[Aldrich] text-gray-200 selection:bg-white selection:text-black"
     >
       {/* TERMINAL BOOT & FOLDER OPENING LOADER */}
       {isLoading && <TerminalLoader onComplete={() => setIsLoading(false)} />}
@@ -42,7 +43,7 @@ function App() {
 
       {/* FLOATING FROSTED-GLASS ASCII NAVBAR (Single-Row Fit on Mobile) */}
       <nav className="fixed top-4 left-1/2 z-40 w-max max-w-[95vw] -translate-x-1/2 rounded-2xl border border-white/15 bg-white/5 px-3.5 py-2.5 shadow-2xl backdrop-blur-2xl sm:top-5 sm:px-12 sm:py-3.5">
-        <ul className="mx-auto flex items-center justify-center gap-2.5 font-mono text-[10px] font-bold tracking-wider text-gray-300 sm:gap-8 sm:text-xs sm:tracking-widest md:gap-10 md:text-sm">
+        <ul className="mx-auto flex items-center justify-center gap-2.5 font-[Aldrich] text-[10px] font-bold tracking-wider text-gray-300 sm:gap-8 sm:text-xs sm:tracking-widest md:gap-10 md:text-sm">
           <li>
             <a href="#Home" className="transition hover:text-white">
               HOME
@@ -69,16 +70,16 @@ function App() {
       {/* HERO SECTION */}
       <header className="relative z-10 mx-auto flex max-w-7xl flex-col-reverse items-center justify-between gap-8 px-4 pt-24 pb-10 sm:gap-10 sm:px-10 sm:pt-32 sm:pb-12 md:pt-40 md:pb-16 lg:flex-row lg:gap-12 lg:px-16 xl:py-28">
         <div className="flex w-full flex-col items-center text-center lg:items-start lg:text-left">
-          <div className="mb-4 max-w-full rounded-lg border border-white/15 bg-white/4 px-3 py-1.5 font-mono text-[10px] tracking-wider text-gray-300 shadow-lg backdrop-blur-xl sm:px-3.5 sm:text-xs sm:tracking-widest">
+          <div className="mb-4 max-w-full rounded-lg border border-white/15 bg-white/4 px-3 py-1.5 font-[Aldrich] text-[10px] tracking-wider text-gray-300 shadow-lg backdrop-blur-xl sm:px-3.5 sm:text-xs sm:tracking-widest">
             &gt; ROOT@PORTFOLIO:~# ./INIT.SH
           </div>
 
-          <h1 className="mt-1 font-mono text-3xl leading-snug font-extrabold tracking-tight text-gray-100 sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl">
+          <h1 className="mt-1 font-[Aldrich] text-3xl leading-snug font-extrabold tracking-tight text-gray-100 sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl">
             <span className="text-gray-500">&gt; </span>
             <AsciiText text="HELLO, WORLD! I'M JAMES EZEKIEL JUMAWAN" />
           </h1>
 
-          <h2 className="mt-3 min-h-7 font-mono text-sm font-bold text-gray-400 sm:mt-4 sm:min-h-10 sm:text-xl md:text-2xl lg:text-3xl">
+          <h2 className="mt-3 min-h-7 font-[Aldrich] text-sm font-bold text-gray-400 sm:mt-4 sm:min-h-10 sm:text-xl md:text-2xl lg:text-3xl">
             <span className="mr-1.5 text-gray-500 sm:mr-2">$ role:</span>
             <TypingText />
             <span className="ml-1 inline-block h-4 w-2 animate-pulse bg-white align-middle sm:h-6 sm:w-2.5"></span>
@@ -100,37 +101,26 @@ function App() {
       <section id="About" className="relative z-10 block h-auto w-full">
         <div className="mx-auto flex max-w-7xl flex-col gap-5 px-4 py-10 sm:gap-6 sm:px-10 sm:py-12 md:py-16">
           <div className="flex flex-col gap-1">
-            <span className="font-mono text-[11px] tracking-widest text-gray-500 sm:text-xs">
-              // SECTION_01 :: ABOUT_ME.TXT
+            <span className="font-[Aldrich] text-[11px] tracking-widest text-gray-500 sm:text-xs">
+              // ABOUT_ME.TXT //
             </span>
-            <h2 className="font-mono text-2xl font-extrabold tracking-tight text-gray-100 sm:text-5xl md:text-6xl">
+            <h2 className="font-[Aldrich] text-2xl font-extrabold tracking-tight text-gray-100 sm:text-5xl md:text-6xl">
               <AsciiText text="ABOUT ME" />
             </h2>
           </div>
 
-          <div className="mt-2 rounded-2xl border border-white/15 bg-white/4 p-5 font-mono shadow-2xl backdrop-blur-2xl sm:mt-4 sm:p-10">
+          <div className="mt-2 rounded-2xl border border-white/15 bg-white/4 p-5 font-[Aldrich] shadow-2xl backdrop-blur-2xl sm:mt-4 sm:p-8">
             <p className="text-[11px] tracking-widest text-gray-400 sm:text-xs">
               /ABOUT/README.MD
             </p>
-            <p className="mt-4 text-base leading-relaxed font-bold text-gray-200 sm:text-2xl md:text-3xl lg:text-4xl">
-              <span className="text-gray-500">&gt; </span>
-              I&apos;m a{" "}
-              <span className="rounded border border-white/15 bg-white/10 px-1.5 py-0.5 text-white backdrop-blur-md sm:px-2">
-                Front-end
-              </span>{" "}
-              developer that spends time building ideas into projects to bring them to life.
+            <p className="mt-4 text-base leading-relaxed text-justify font-bold text-gray-200 sm:text-2xl md:text-3xl lg:text-3xl">
+              <span className="text-gray-500">// </span>
+              I&apos;m a Front-end developer, I build modern website, mobile applications and modern system. In these days I&apos;m focused on AI Integrated System{" "} 
+              and Prompt Engineering.
             </p>
-            <p className="mt-5 text-base leading-relaxed font-bold text-gray-200 sm:mt-6 sm:text-2xl md:text-3xl lg:text-4xl">
-              <span className="text-gray-500">&gt; </span>
-              I build{" "}
-              <span className="rounded border border-white/15 bg-white/10 px-1.5 py-0.5 text-white backdrop-blur-md sm:px-2">
-                Systems
-              </span>{" "}
-              and{" "}
-              <span className="rounded border border-white/15 bg-white/10 px-1.5 py-0.5 text-white backdrop-blur-md sm:px-2">
-                Games
-              </span>{" "}
-              as part of my creative process.
+            <p className="mt-5 text-base leading-relaxed text-justify font-bold text-gray-200 sm:mt-6 sm:text-2xl md:text-3xl lg:text-3xl">
+              <span className="text-gray-500">// </span>
+              I build Side Projects and Games as part of my creative process.
             </p>
           </div>
         </div>
@@ -141,10 +131,10 @@ function App() {
         id="Portfolio"
         className="relative z-10 mx-auto mb-12 block h-auto w-full max-w-7xl px-4 py-10 sm:mb-16 sm:px-10 sm:py-12 md:py-16"
       >
-        <p className="text-center font-mono text-[11px] tracking-widest text-gray-500 sm:text-xs">
-          // SECTION_02 :: /WORK/ARCHIVES
+        <p className="text-center font-[Aldrich] text-[11px] tracking-widest text-gray-500 sm:text-xs">
+          // ./WORK/ARCHIVES //
         </p>
-        <h2 className="mt-2 text-center font-mono text-2xl font-extrabold tracking-tight text-gray-100 sm:text-5xl md:text-6xl">
+        <h2 className="mt-2 text-center font-[Aldrich] text-2xl font-extrabold tracking-tight text-gray-100 sm:text-5xl md:text-6xl">
           <AsciiText text="PORTFOLIO DIRECTORY" />
         </h2>
 
@@ -155,12 +145,14 @@ function App() {
           tabs={[
             { id: "projects", label: "PROJECTS" },
             { id: "achievements", label: "ACHIEVEMENTS" },
+            { id: "certificate", label: "CERTIFICATES"},
             { id: "education", label: "EDUCATION" },
             { id: "techstack", label: "TECH STACK" },
           ]}
         />
 
-        {/* ... keep your existing projects and achievements blocks ... */}
+        {/* EDUCATION LIST */}
+        {activeTab === "certificate" && <Certificate />}
 
         {/* EDUCATION LIST */}
         {activeTab === "education" && <Education />}

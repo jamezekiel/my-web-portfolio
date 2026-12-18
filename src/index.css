@@ -1,4 +1,9 @@
+@import url('https://googleapis.com');
 @import "tailwindcss";
+
+body {
+  font-family: "Aldrich", sans-serif;
+}
 
 @keyframes zoomIn {
   from {
@@ -37,20 +42,3 @@ body::-webkit-scrollbar,
 *::-webkit-scrollbar {
   display: none; /* Chrome, Safari, and Opera */
 }
-
-
-
-/**
-  -content means entire group or parent container [nav]
-  -item means individual or parent container but within the group container [nav/ul/li]
-  -self means specific child container
-
-  -x = l%r
-  -y = t&b
-  -z = f&b
-
-  font-['Gasoek_One'] = Gasoek One
-  font-['Bricolage_Grotesque'] = Bricolage Grotesque
-  font-['Protest_Strike'] = Protest Strike
-  font-['Inter_Tight'] = Inter Tight
-**/

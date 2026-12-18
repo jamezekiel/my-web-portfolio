@@ -149,10 +149,10 @@ export function ContactSection() {
   return (
     <section
       id="Contact"
-      className="mx-auto max-w-7xl px-4 py-16 font-mono sm:px-10 md:py-24"
+      className="mx-auto max-w-7xl px-4 py-16 font-[Aldrich] sm:px-10 md:py-24"
     >
       <p className="text-center text-xs tracking-widest text-gray-500">
-        // SECTION_03 :: ESTABLISH_CONNECTION
+        // ESTABLISH_CONNECTION //
       </p>
       <h2 className="mt-2 text-center text-3xl font-extrabold tracking-tight text-gray-100 sm:text-5xl md:text-6xl">
         <AsciiText text="CONTACT US" />
@@ -163,10 +163,10 @@ export function ContactSection() {
         <div className="flex flex-col justify-between rounded-2xl border border-white/15 bg-white/4 p-5 shadow-2xl backdrop-blur-2xl sm:p-8">
           <div>
             <h3 className="text-xl font-bold text-white sm:text-2xl">
-              &gt; LEAVE A MESSAGE
+              LEAVE A MESSAGE
             </h3>
             <p className="mt-2 text-xs leading-relaxed text-gray-400 sm:text-sm">
-              // Have a project idea or want to collaborate? Transmit a direct message below.
+              Have a project idea or want to collaborate? You may leave a message below.
             </p>
 
             <form
@@ -177,7 +177,7 @@ export function ContactSection() {
                 type="text"
                 name="name"
                 required
-                placeholder="> NAME..."
+                placeholder="NAME"
                 className="w-full min-w-0 rounded-xl border border-white/15 bg-white/4 px-4 py-3 text-sm text-white placeholder-gray-500 backdrop-blur-md outline-none transition focus:border-white/50 focus:bg-white/7"
               />
 
@@ -185,7 +185,7 @@ export function ContactSection() {
                 type="email"
                 name="email"
                 required
-                placeholder="> EMAIL..."
+                placeholder="EMAIL"
                 className="w-full min-w-0 rounded-xl border border-white/15 bg-white/4 px-4 py-3 text-sm text-white placeholder-gray-500 backdrop-blur-md outline-none transition focus:border-white/50 focus:bg-white/7"
               />
 
@@ -193,7 +193,7 @@ export function ContactSection() {
                 name="message"
                 rows="5"
                 required
-                placeholder="> MESSAGE..."
+                placeholder="MESSAGE"
                 className="w-full min-w-0 resize-none rounded-xl border border-white/15 bg-white/4 px-4 py-3 text-sm text-white placeholder-gray-500 backdrop-blur-md outline-none transition focus:border-white/50 focus:bg-white/7"
               ></textarea>
 
@@ -202,7 +202,7 @@ export function ContactSection() {
                 disabled={isSending}
                 className="mt-2 w-full cursor-pointer rounded-xl bg-white px-6 py-3 text-sm font-bold tracking-widest text-black shadow-lg transition active:scale-95 hover:bg-gray-200 disabled:opacity-50"
               >
-                {isSending ? "[TRANSMITTING...]" : "SEND"}
+                {isSending ? "Loading..." : "SEND"}
               </button>
 
               {formStatus && (
@@ -218,12 +218,12 @@ export function ContactSection() {
         <div className="flex flex-col rounded-2xl border border-white/15 bg-white/4 p-5 shadow-2xl backdrop-blur-2xl sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="text-xl font-bold text-white sm:text-2xl">
-              &gt; COMMENTS
+              FEEDBACK
             </h3>
             <div className="flex flex-wrap items-center gap-2">
               <span className="flex items-center gap-2 rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-gray-200 backdrop-blur-md">
                 <span className="size-2 animate-pulse rounded-full bg-green-400"></span>
-                {visibleComments.length} COMMENTS
+                {visibleComments.length} COMMENT/s
               </span>
 
               <AdminControls isAdmin={isAdmin} setIsAdmin={setIsAdmin} />
@@ -231,7 +231,7 @@ export function ContactSection() {
           </div>
 
           <p className="mt-2 text-xs leading-relaxed text-gray-400 sm:text-sm">
-            // Leave a public log below. Your feedback helps improve the system.
+            Leave a public comment below. Your feedback helps improve the portfolio.
           </p>
 
           <form onSubmit={handlePostComment} className="mt-5 flex flex-col gap-3">
@@ -241,7 +241,7 @@ export function ContactSection() {
               maxLength={30}
               value={viewerName}
               onChange={(e) => setViewerName(e.target.value)}
-              placeholder="> NAME..."
+              placeholder="NAME"
               className="w-full min-w-0 rounded-xl border border-white/15 bg-white/4 px-4 py-2.5 text-sm text-white placeholder-gray-500 backdrop-blur-md outline-none transition focus:border-white/50 focus:bg-white/7"
             />
 
@@ -252,7 +252,7 @@ export function ContactSection() {
                 maxLength={200}
                 value={commentText}
                 onChange={(e) => setCommentText(e.target.value)}
-                placeholder="> COMMENT..."
+                placeholder="COMMENT"
                 className="w-full min-w-0 flex-1 rounded-xl border border-white/15 bg-white/4 px-4 py-2.5 text-sm text-white placeholder-gray-500 backdrop-blur-md outline-none transition focus:border-white/50 focus:bg-white/7"
               />
               <button
@@ -269,7 +269,7 @@ export function ContactSection() {
           <div className="mt-6 flex max-h-80 flex-col gap-3 overflow-y-auto pr-1">
             {visibleComments.length === 0 ? (
               <p className="py-8 text-center text-xs text-gray-500">
-                [NO_LOGS_FOUND :: BE_THE_FIRST_TO_POST]
+                NO LOGS FOUND <br /> BE THE FIRST TO POST
               </p>
             ) : (
               visibleComments.map((item) => (

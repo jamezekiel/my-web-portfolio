@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 
 const COMMANDS = [
-  '> cd "My Portfolio"',
-  "> code .",
+  '>_ Terminal',
+  '// ls',
+  '// cd "/My Portfolio"',
+  "// code .",
 ];
 
 export function TerminalLoader({ onComplete }) {
@@ -15,7 +17,7 @@ export function TerminalLoader({ onComplete }) {
   useEffect(() => {
     const startDelay = setTimeout(() => {
       setHasStarted(true);
-    }, 2000);
+    }, 900);
 
     return () => clearTimeout(startDelay);
   }, []);
@@ -31,8 +33,8 @@ export function TerminalLoader({ onComplete }) {
         setIsExiting(true);
         fadeTimer = setTimeout(() => {
           onComplete?.();
-        }, 500);
-      }, 3000);
+        }, 3000);
+      }, 1000);
 
       return () => {
         clearTimeout(closeDelay);
@@ -46,7 +48,7 @@ export function TerminalLoader({ onComplete }) {
     if (charIndex < currentCmd.length) {
       const typeTimer = setTimeout(() => {
         setCharIndex((prev) => prev + 1);
-      }, 45);
+      }, 65);
       return () => clearTimeout(typeTimer);
     }
 
@@ -61,7 +63,7 @@ export function TerminalLoader({ onComplete }) {
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex bg-[#050505] p-6 font-mono text-green-400 transition-opacity duration-500 ${
+      className={`fixed inset-0 z-50 flex bg-[#050505] p-6 font-[Aldrich] text-green-400 transition-opacity duration-500 ${
         isExiting ? "pointer-events-none opacity-0" : "opacity-100"
       }`}
     >
@@ -69,7 +71,7 @@ export function TerminalLoader({ onComplete }) {
         {/* Initial blinking green prompt during the 3s opening delay */}
         {!hasStarted && (
           <p className="tracking-wide">
-            &gt;
+            //
             <span className="ml-2 inline-block h-5 w-2.5 animate-pulse bg-green-400 align-middle" />
           </p>
         )}
@@ -86,7 +88,7 @@ export function TerminalLoader({ onComplete }) {
         {hasStarted && lineIndex < COMMANDS.length && (
           <p className="tracking-wide">
             {COMMANDS[lineIndex].slice(0, charIndex)}
-            <span className="ml-1 inline-block h-5 w-2.5 animate-pulse bg-green-400 align-middle" />
+            <span className="ml-2 inline-block h-10 w-2.5 animate-pulse bg-green-400 align-middle" />
           </p>
         )}
 

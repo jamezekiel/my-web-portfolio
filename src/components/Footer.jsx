@@ -10,17 +10,17 @@ export function Footer() {
   };
 
   return (
-    <footer className="mt-16 border-t border-white/15 bg-white/4 font-mono backdrop-blur-2xl">
+    <footer className="mt-16 border-t border-white/15 bg-white/4 font-[Aldrich] backdrop-blur-2xl">
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-8 px-6 py-12 sm:px-10 lg:flex-row">
         <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
           <a
             href="#Home"
             className="text-lg font-extrabold tracking-wider text-white transition hover:text-gray-300 sm:text-xl"
           >
-            &gt; <AsciiText text="JAMES EZEKIEL JUMAWAN" />
+            <AsciiText text="JAMES EZEKIEL JUMAWAN" />
           </a>
           <p className="mt-2 text-xs text-gray-400">
-            // © {new Date().getFullYear()} All rights reserved. Built with React + TailwindCSS.
+            © {new Date().getFullYear()} All rights reserved. Front-End Developer.
           </p>
         </div>
 

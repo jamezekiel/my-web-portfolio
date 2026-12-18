@@ -37,7 +37,7 @@ export function AsciiText({ text, className = "", scrambleOnHover = true }) {
   return (
     <span
       onMouseEnter={scrambleOnHover ? runScramble : undefined}
-      className={`font-mono ${className}`}
+      className={`font-[Aldrich] ${className}`}
     >
       {display}
     </span>

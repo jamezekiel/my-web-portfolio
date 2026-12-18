@@ -48,5 +48,5 @@ export function TypingText() {
     return () => clearTimeout(timer);
   }, [text, isDeleting, wordIndex]);
 
-  return <span className="font-mono tracking-wider">{text}</span>;
+  return <span className="font-[Aldrich]">{text}</span>;
 }

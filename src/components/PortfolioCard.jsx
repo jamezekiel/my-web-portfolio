@@ -35,7 +35,7 @@ export function PortfolioCard({ image, images, tag, title, description }) {
       {/* FROSTED GLASS CARD */}
       <div
         onClick={openModal}
-        className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-white/15 bg-white/4 font-mono shadow-xl backdrop-blur-2xl transition-all duration-300 hover:-translate-y-1 hover:border-white/40 hover:bg-white/7 hover:shadow-2xl"
+        className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-white/15 bg-white/4 font-[Aldrich] shadow-xl backdrop-blur-2xl transition-all duration-300 hover:-translate-y-1 hover:border-white/40 hover:bg-white/7 hover:shadow-2xl"
       >
         <div className="relative aspect-video w-full overflow-hidden border-b border-white/10 bg-black/40">
           <img
@@ -59,14 +59,14 @@ export function PortfolioCard({ image, images, tag, title, description }) {
 
         <div className="flex flex-1 flex-col gap-2 p-4 sm:p-5">
           <h3 className="text-base font-bold text-white sm:text-lg">
-            <span className="text-gray-400">&gt; </span>
+            <span className="text-gray-400">// </span>
             {title}
           </h3>
           <p className="line-clamp-2 text-xs leading-relaxed text-gray-300/80">
             {description || slideList[0].description}
           </p>
           <span className="mt-auto pt-2 text-[11px] tracking-widest text-gray-400 transition group-hover:text-white sm:text-xs">
-            CLICK TO INSPECT -&gt;
+            CLICK TO INSPECT
           </span>
         </div>
       </div>
@@ -76,7 +76,7 @@ export function PortfolioCard({ image, images, tag, title, description }) {
         createPortal(
           <div
             onClick={() => setIsOpen(false)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 font-mono backdrop-blur-xl sm:p-4"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 font-[Aldrich] backdrop-blur-xl sm:p-4"
           >
             <div
               onClick={(e) => e.stopPropagation()}
